@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lomas Gamer | Hardware, PC Armadas y Juegos Digitales en Tucumán</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-panel: #0f131f;
+      --card: #131826;
+      --card-hover: #192033;
+      --cyan: #00f3ff;
+      --cyan-glow: rgba(0, 243, 255, 0.25);
+      --magenta: #ff007f;
+      --magenta-glow: rgba(255, 0, 127, 0.25);
+      --purple: #9d4edd;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --muted-dim: #94a3b8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --border: #1e293b;
+      --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.07), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(255, 0, 127, 0.06), transparent 36%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .price, .pay-price, .sugg-price {
+      font-family: var(--font-display);
+    }
+    button, input, select { font-family: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* TOP BAR ANUNCIOS */
+    .top-bar {
+      background: linear-gradient(90deg, #090d16, #161028, #090d16);
+      border-bottom: 1px solid rgba(0, 243, 255, 0.28);
+      color: var(--cyan);
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      overflow: hidden;
+      min-height: 2.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #top-bar-text {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+    }
+    #top-bar-text.top-bar-out { transform: translateY(-14px); opacity: 0; filter: blur(4px); }
+    #top-bar-text.top-bar-in { transform: translateY(14px); opacity: 0; filter: blur(4px); }
+
+    /* HEADER PRINCIPAL */
+    header {
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+    }
+    .brand img {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px var(--cyan-glow));
+    }
+    .brand-text h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      line-height: 1.05;
+      color: #ff1e8a;
+      text-shadow: 0 0 12px rgba(255, 30, 138, 0.45);
+    }
+    .brand-text h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan-glow);
+    }
+    .brand-text p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      margin-top: 2px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      max-width: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      color: var(--muted-dim);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 0.68rem 2.3rem 0.68rem 2.45rem;
+      border-radius: 999px;
+      border: 1px solid #2b3952;
+      background: var(--bg-panel);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-bar::placeholder { color: var(--muted-dim); }
+    .search-bar:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan-glow);
+    }
+    .search-clear {
+      display: none;
+      position: absolute;
+      right: 0.65rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: flex; }
+    .search-clear:hover { background: rgba(255, 0, 127, 0.25); color: #fff; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-btn {
+      background: linear-gradient(135deg, var(--magenta), var(--purple));
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 18px var(--magenta-glow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cart-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(255, 0, 127, 0.42); }
+    .cart-btn.bump { animation: cartBump 0.35s ease; }
+    @keyframes cartBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    /* MEGA MENU DESPLEGABLE */
+    nav.navbar {
+      background: #0b0f1a;
+      border-top: 1px solid #172033;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.18);
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 4%;
+    }
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.78rem 0.95rem;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      user-select: none;
+    }
+    .nav-link:hover, .nav-item.active > .nav-link {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+      background: rgba(0, 243, 255, 0.05);
+    }
+    .nav-link .nav-label { flex: 1; }
+    .nav-link .arrow { font-size: 0.65rem; opacity: 0.8; cursor: pointer; padding: 0 0.2rem; }
+    .home-link { color: var(--cyan) !important; font-weight: 800; }
+
+    /* SUBMENU NIVEL 1 */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 240px;
+      background: #0e1322;
+      border: 1px solid rgba(0, 243, 255, 0.32);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.82);
+      z-index: 120;
+      padding: 0.45rem 0;
+      list-style: none;
+    }
+    .nav-item:hover > .dropdown,
+    .nav-item.open > .dropdown { display: block; }
+    .navbar.menu-closed .nav-item:hover > .dropdown,
+    .navbar.menu-closed .nav-item.open > .dropdown { display: none !important; }
+    .dropdown-item { position: relative; }
+    .dropdown-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.62rem 1.05rem;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, padding-left 0.15s;
+    }
+    .dropdown-link:hover {
+      background: rgba(0, 243, 255, 0.11);
+      color: var(--cyan);
+      padding-left: 1.28rem;
+    }
+    .dropdown-link.ver-todo {
+      color: var(--magenta);
+      border-bottom: 1px solid #1e293b;
+      font-weight: 700;
+    }
+
+    /* SUBMENU NIVEL 2 */
+    .sub-dropdown {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      min-width: 190px;
+      background: #12182b;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85);
+      padding: 0.4rem 0;
+      list-style: none;
+    }
+    .dropdown-item:hover > .sub-dropdown,
+    .dropdown-item.open > .sub-dropdown { display: block; }
+
+    /* MEGA MENU COMPONENTES */
+    @media (min-width: 821px) {
+      .nav-item.mega { position: static; }
+      .nav-item.mega > .dropdown {
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(920px, 96vw);
+        padding: 1rem 1.15rem;
+        border-radius: 0 0 14px 14px;
+      }
+      .nav-item.mega:hover > .dropdown,
+      .nav-item.mega.open > .dropdown {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.2rem 1rem;
+      }
+      .nav-item.mega .dropdown-item:first-child { grid-column: 1 / -1; }
+      .nav-item.mega .dropdown-link { border-radius: 8px; }
+      .nav-item.mega .dropdown-link:hover { padding-left: 1.05rem; }
+    }
+
+    /* HERO CARRUSEL */
+    .hero { max-width: 1280px; margin: 1.15rem auto 0; padding: 0 4%; }
+    .hero-carousel { position: relative; }
+    .hero-slide { display: none; animation: heroFade 0.45s ease; }
+    .hero-slide.active { display: block; }
+    @keyframes heroFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .hero-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(0, 243, 255, 0.2), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(255, 0, 127, 0.24), transparent 42%),
+        linear-gradient(125deg, #0a0f1f 0%, #150f2c 55%, #0a0f1f 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 32px rgba(0, 243, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .hero-text { flex: 1 1 55%; min-width: 280px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 0, 127, 0.16);
+      border: 1px solid var(--magenta);
+      color: #fff;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 0 16px var(--magenta-glow);
+    }
+    .hero-box h2 {
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0.8rem 0 0.6rem;
+      text-transform: uppercase;
+    }
+    .hero-box h2 span { color: var(--cyan); text-shadow: 0 0 18px var(--cyan-glow); }
+    .hero-box h2 em { font-style: normal; color: var(--magenta); text-shadow: 0 0 18px var(--magenta-glow); }
+    .hero-box p { color: #cbd5e1; max-width: 560px; font-size: 0.98rem; line-height: 1.55; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.35rem; }
+    .hero-btn {
+      border: none;
+      cursor: pointer;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .hero-btn:hover { transform: translateY(-2px); }
+    .hero-btn.primary {
+      background: linear-gradient(135deg, var(--magenta), var(--purple));
+      color: #fff;
+      box-shadow: 0 6px 22px var(--magenta-glow);
+    }
+    .hero-btn.secondary {
+      background: rgba(0, 243, 255, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+    .hero-btn.secondary:hover { background: rgba(0, 243, 255, 0.18); }
+    .hero-btn.ghost { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; }
+    .hero-visual {
+      flex: 0 0 42%;
+      max-width: 460px;
+      width: 42%;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      object-fit: cover;
+      align-self: stretch;
+      max-height: 330px;
+    }
+    .hero-brands-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 0.1rem;
+      align-items: center;
+    }
+    .hero-brands-logos img {
+      height: 34px;
+      width: 92px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 8px;
+      padding: 5px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      opacity: 0.92;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .hero-brands-logos img:hover { opacity: 1; transform: translateY(-1px); }
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+    .hero-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: rgba(9, 13, 22, 0.85);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .hero-arrow:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero-dots { display: flex; gap: 0.45rem; justify-content: center; }
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #475569;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.2s, background 0.2s;
+    }
+    .hero-dot.active { background: var(--cyan); width: 26px; }
+
+    /* BENEFICIOS */
+    .benefits {
+      max-width: 1100px;
+      margin: 1rem auto 0;
+      padding: 0 4%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .benefit {
+      background: rgba(15, 19, 31, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .benefit img.benefit-icon {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+    .benefit small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    /* SECCION DESTACADA */
+    .featured-pc {
+      max-width: 1280px;
+      margin: 1.4rem auto 0;
+      padding: 1.6rem 1.5rem 1.45rem;
+      background: linear-gradient(120deg, #0a0f1f, #180f2c 55%, #0a0f1f);
+      border: 1px solid rgba(0, 243, 255, 0.36);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      scroll-margin-top: 130px;
+    }
+    .featured-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--magenta), var(--purple));
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+    }
+    .featured-head h2 { font-size: 2.05rem; margin: 0.7rem 0 0.25rem; line-height: 1.1; }
+    .featured-head h2 span { color: var(--cyan); }
+    .featured-head p { color: #cbd5e1; margin: 0 0 1.2rem; }
+    .featured-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4rem; align-items: start; }
+    .featured-photo { position: relative; }
+    .featured-photo img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      display: block;
+      object-fit: cover;
+    }
+    .featured-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ff0055;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+    .featured-info h3 { margin: 0 0 0.7rem; font-size: 1.1rem; }
+    .specs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+    .specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(3, 6, 14, 0.65);
+      border: 1px solid #1e293b;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .specs li b { color: #fff; white-space: nowrap; }
+    .specs li span { color: #e2e8f0; text-align: left; font-weight: 500; }
+    .featured-perf { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    .featured-perf span {
+      background: rgba(0, 243, 255, 0.11);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pay-title { margin: 1.5rem 0 0.8rem; font-size: 1.15rem; }
+    .pay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+    .pay-card {
+      background: #0b1220;
+      border: 2px solid #1e293b;
+      border-radius: 14px;
+      padding: 1rem 0.85rem;
+      cursor: pointer;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pay-card:hover { border-color: var(--cyan); }
+    .pay-card.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 243, 255, 0.12);
+      box-shadow: 0 0 0 2px rgba(0, 243, 255, 0.22);
+    }
+    .pay-name { font-size: 0.82rem; font-weight: 700; color: #cbd5e1; }
+    .pay-price { font-size: 1.38rem; font-weight: 800; }
+    .pay-note { font-size: 0.8rem; color: #cbd5e1; }
+    .pay-cta { margin-top: 0.4rem; font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
+    .featured-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
+    .featured-wsp {
+      background: #25D366;
+      border: none;
+      color: #052616;
+      font-weight: 800;
+      padding: 0.9rem 1.4rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .featured-wsp:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .featured-catalog {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #fff;
+      font-weight: 700;
+      padding: 0.9rem 1.3rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: border-color 0.15s;
+    }
+    .featured-catalog:hover { border-color: var(--cyan); color: var(--cyan); }
+    .featured-note { color: #cbd5e1; font-size: 0.84rem; margin: 0.9rem 0 0; }
+
+    /* SUGERENCIAS */
+    .suggestions {
+      max-width: 1280px;
+      margin: 1.2rem auto 0;
+      padding: 1.35rem 1.45rem;
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+    }
+    .sugg-head h3 { margin: 0 0 0.3rem; font-size: 1.3rem; }
+    .sugg-head p { color: #cbd5e1; margin: 0 0 1rem; font-size: 0.92rem; }
+    .sugg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+    .sugg-card {
+      background: #0a0f1f;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .sugg-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .sugg-card .sugg-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #111827; display: block; }
+    .sugg-card .sugg-icon {
+      aspect-ratio: 16/10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      background: #111827;
+    }
+    .sugg-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+    .sugg-cat { font-size: 0.72rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.4px; }
+    .sugg-body h4 { margin: 0; font-size: 0.96rem; line-height: 1.25; }
+    .sugg-body p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .sugg-price { margin-top: auto; padding-top: 0.5rem; font-weight: 800; font-size: 1.08rem; }
+    .sugg-btn {
+      margin-top: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+      padding: 0.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .sugg-btn:hover { background: rgba(0, 243, 255, 0.1); }
+    .sugg-actions { margin-top: 1rem; text-align: center; }
+    .sugg-actions button {
+      background: transparent;
+      border: none;
+      color: var(--cyan);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    /* TOOLBAR & BREADCRUMB */
+    .toolbar {
+      max-width: 1280px;
+      margin: 1.25rem auto 0.6rem;
+      padding: 0 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 243, 255, 0.08);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+      color: var(--cyan);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .filter-pill .crumb-btn { background: none; border: none; padding: 0; color: #67e8f9; font: inherit; font-weight: 700; cursor: pointer; }
+    .filter-pill .crumb-btn:hover { text-decoration: underline; color: #fff; }
+    .filter-pill .crumb-sep { opacity: 0.6; margin: 0 0.35rem; }
+    .filter-pill .crumb-current { color: #fff; font-weight: 800; }
+    .status-text { font-size: 0.82rem; color: var(--muted-dim); }
+
+    /* CATALOGO + FILTROS LATERALES */
+    .catalog-layout { display: flex; gap: 1.15rem; max-width: 1280px; margin: 0 auto; padding: 0 4%; align-items: flex-start; }
+    .catalog-layout .grid { flex: 1; min-width: 0; padding: 0; margin: 0.5rem 0 3.5rem; }
+    .side-filters {
+      width: 260px;
+      flex: none;
+      position: sticky;
+      top: 132px;
+      background: rgba(15, 19, 31, 0.95);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 1rem;
+      display: none;
+      margin-top: 0.5rem;
+    }
+    .catalog-layout.show-side .side-filters { display: block; }
+    .side-filters h3 { font-size: 1rem; margin-bottom: 0.25rem; color: #fff; }
+    .side-filters .side-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .side-group { border-top: 1px solid #1e293b; padding: 0.8rem 0; }
+    .side-group:first-of-type { border-top: none; }
+    .side-group h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--cyan); margin-bottom: 0.55rem; }
+    .side-check { display: flex; gap: 0.5rem; align-items: center; font-size: 0.88rem; padding: 0.28rem 0; cursor: pointer; color: #e2e8f0; }
+    .side-check input { accent-color: var(--cyan); width: 16px; height: 16px; flex: none; }
+    .side-check span { flex: 1; }
+    .side-check small { color: var(--muted-dim); font-size: 0.8rem; }
+    .side-price { display: flex; gap: 0.5rem; align-items: center; }
+    .side-price input {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: var(--bg-panel);
+      color: #fff;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .side-price input:focus { border-color: var(--cyan); }
+    .side-apply {
+      width: 100%;
+      margin-top: 0.6rem;
+      background: linear-gradient(135deg, var(--magenta), var(--purple));
+      color: #fff;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .side-clear {
+      width: 100%;
+      margin-top: 0.5rem;
+      background: transparent;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 0.55rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .side-toggle { display: none; width: 100%; margin: 0 auto 0.6rem; max-width: 1280px; padding: 0.4rem 4% 0; }
+    .side-toggle button {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.65rem;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* GRILLA Y TARJETAS DE PRODUCTO */
+    .grid {
+      max-width: 1280px;
+      margin: 1rem auto 3.5rem;
+      padding: 0 4%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--purple));
+      opacity: 0.85;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 243, 255, 0.6);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.48), 0 0 22px rgba(0, 243, 255, 0.12);
+    }
+    .card-img {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      background: radial-gradient(circle at 50% 45%, #121a2d 0%, #090d16 100%);
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #1b2438;
+      cursor: pointer;
+      padding: 0.45rem;
+    }
+    .card-img img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.28s ease;
+    }
+    .card:hover .card-img img { transform: scale(1.05); }
+    .card-icon { font-size: 3rem; filter: drop-shadow(0 0 8px var(--cyan-glow)); }
+    .cat-tag {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card h3 {
+      font-size: 1.04rem;
+      line-height: 1.3;
+      margin: 0.35rem 0 0.4rem;
+      color: #fff;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card h3:hover { color: var(--cyan); }
+    .desc {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+    .pedido { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .inmediata { background: rgba(16, 185, 129, 0.14); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge.inmediata::before { content: "● "; font-size: 0.65rem; }
+
+    .price-box { border-top: 1px solid var(--border); padding-top: 0.85rem; }
+    .card-price-main { display: flex; flex-direction: column; gap: 0.12rem; margin-bottom: 0.25rem; }
+    .card-price-label { font-size: 0.75rem; color: var(--muted-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .price { font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.15; }
+    .card-price-alt { font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.75rem; line-height: 1.35; }
+    .cuota-mini { font-size: 0.76rem; color: #38bdf8; display: block; margin: 0.45rem 0 0.75rem; font-weight: 600; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 0.55rem;
+    }
+    .detail-btn {
+      padding: 0.62rem 0.55rem;
+      background: #1a2236;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .detail-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .add-btn {
+      padding: 0.62rem 0.65rem;
+      background: linear-gradient(135deg, var(--magenta), var(--purple));
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--magenta-glow);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .add-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .sello-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      max-width: 78%;
+      text-align: right;
+      background: rgba(7, 9, 15, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.3rem 0.55rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      pointer-events: none;
+    }
+    .sello-badge small { display: block; font-size: 0.62rem; font-weight: 700; opacity: 0.95; text-transform: none; margin-top: 1px; }
+    .sello-oferta { background: linear-gradient(135deg, #ff007f, #ff5a00); border-color: transparent; }
+    .sello-estreno { background: linear-gradient(135deg, #00c6ff, #0072ff); border-color: transparent; }
+    .sello-preventa { background: linear-gradient(135deg, #f59e0b, #f97316); border-color: transparent; color: #1a1000; }
+
+    /* PAGINA DE PRODUCTO */
+    #product-page { max-width: 1280px; margin: 0 auto; padding: 1.25rem 4% 2.5rem; }
+    .prod-back {
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 0.8rem;
+    }
+    .prod-back:hover { background: rgba(0, 243, 255, 0.1); }
+    .prod-crumb { color: var(--muted-dim); font-size: 0.84rem; margin-bottom: 1rem; }
+    .prod-page { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; align-items: start; }
+    .prod-photo {
+      background: radial-gradient(circle at 50% 45%, #121a2d 0%, #090d16 100%);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      position: relative;
+    }
+    .prod-photo img { width: 100%; max-height: 500px; object-fit: contain; cursor: zoom-in; border-radius: 10px; }
+    .prod-info h2 { font-size: 1.65rem; line-height: 1.2; margin: 0.4rem 0 0.65rem; }
+    .prod-info .spec-list { margin: 0.6rem 0 0; }
+    .prod-info .pay-grid { margin-top: 0.5rem; }
+    .prod-note { font-size: 0.85rem; color: var(--muted); margin: 0.6rem 0 1rem; }
+    .prod-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent, #07090f 35%);
+      padding: 0.85rem 0 0;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0.8rem 0 1.2rem;
+      background: #0b0f1a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+    .spec-list li {
+      padding: 0.38rem 0;
+      border-bottom: 1px dashed #1e293b;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-list li strong { color: var(--cyan); }
+
+    .det-variant-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; margin: 0.6rem 0 1rem; }
+    .det-variant {
+      background: #0b0f1a;
+      border: 2px solid #334155;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 0.65rem 0.55rem;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .det-variant:hover { border-color: var(--cyan); }
+    .det-variant.active { border-color: var(--cyan); background: rgba(0, 243, 255, 0.1); box-shadow: 0 0 12px rgba(0, 243, 255, 0.18); }
+    .det-variant b { display: block; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.3px; }
+    .det-variant span { display: block; font-size: 0.9rem; font-weight: 800; color: #fff; margin-top: 2px; }
+    .det-variant small { display: block; font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* MODAL CARRITO */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.86);
+      backdrop-filter: blur(5px);
+      z-index: 250;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid rgba(0, 243, 255, 0.65);
+      box-shadow: 0 0 36px rgba(0, 243, 255, 0.18);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      padding: 1.45rem;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.65rem; line-height: 1; cursor: pointer; }
+    .close-btn:hover { color: #fff; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
+    }
+    .cart-row-info { flex: 1; min-width: 0; }
+    .cart-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #0b0f1a;
+      border: 1px solid #2b3952;
+      border-radius: 999px;
+      padding: 0.18rem 0.35rem;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .qty-btn:hover { background: var(--cyan); color: #050811; }
+    .cart-qty span { min-width: 18px; text-align: center; font-size: 0.85rem; font-weight: 800; }
+    .del-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.25rem;
+    }
+    .pay-select {
+      width: 100%;
+      padding: 0.68rem;
+      margin: 0.55rem 0 0.75rem;
+      background: #0b0f1a;
+      color: #fff;
+      border: 1px solid rgba(0, 243, 255, 0.6);
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0.9rem 0;
+      color: var(--cyan);
+    }
+    .wsp-btn {
+      width: 100%;
+      padding: 0.92rem;
+      background: #25d366;
+      color: #041309;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+    .wsp-btn:hover { filter: brightness(1.06); }
+
+    /* VISOR ZOOM PANTALLA COMPLETA */
+    .zoom-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 0;
+    }
+    .zoom-overlay.open { display: flex; }
+    .zoom-overlay img {
+      max-width: 96vw;
+      max-height: 84vh;
+      object-fit: contain;
+      cursor: grab;
+      transition: transform 0.15s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .zoom-overlay img.grabbing { cursor: grabbing; }
+    .det-zoom-bar {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      background: rgba(15, 19, 31, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 4px 6px;
+      margin-top: 12px;
+    }
+    .det-zoom-bar button {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .det-zoom-bar button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .det-zoom-label { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; min-width: 40px; text-align: center; }
+    .zoom-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(15, 19, 31, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* FOOTER UNIFICADO */
+    footer.site-footer {
+      margin-top: 1.5rem;
+      background: #080b14;
+      border-top: 1px solid rgba(0, 243, 255, 0.22);
+      padding: 2.2rem 4% 1.3rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .footer-inner h3 { font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--cyan); }
+    .footer-inner p, .footer-inner a { color: var(--muted); font-size: 0.88rem; text-decoration: none; line-height: 1.75; }
+    .footer-inner a:hover { color: var(--cyan); }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 1.6rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+
+    /* FLOTANTES: WHATSAPP + TOAST */
+    .wsp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 220;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      font-size: 1.65rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+    .wsp-float:hover { transform: scale(1.07); }
+    .wsp-float.hidden-on-prod { opacity: 0; pointer-events: none; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 18px var(--cyan-glow);
+      z-index: 350;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .catalog-layout { flex-direction: column; }
+      .side-filters { width: 100%; position: static; display: none; }
+      .catalog-layout.show-side .side-filters { display: none; }
+      .catalog-layout.show-side.side-open .side-filters { display: block; }
+      .catalog-layout.show-side .side-toggle { display: block; }
+    }
+    @media (max-width: 820px) {
+      .search-wrap { order: 3; max-width: none; flex-basis: 100%; }
+      .mobile-menu-btn { display: inline-block; }
+      nav.navbar { display: none; }
+      nav.navbar.mobile-open { display: block !important; }
+      .nav-list { flex-direction: column; align-items: stretch; padding: 0.5rem 0; }
+      .dropdown, .sub-dropdown {
+        position: static;
+        display: none;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--cyan);
+        border-radius: 0;
+        margin-left: 1rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .sub-dropdown { border-left-color: var(--magenta); }
+      .nav-item.open > .dropdown,
+      .dropdown-item.open > .sub-dropdown { display: block; }
+      .hero-box { flex-direction: column; align-items: stretch; padding: 1.5rem 1.15rem; }
+      .hero-visual { width: 100%; max-width: none; max-height: 240px; }
+      .hero-brands-logos img { height: 32px; width: 82px; }
+      .benefits { grid-template-columns: 1fr 1fr; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .pay-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured-head h2 { font-size: 1.65rem; }
+      .sugg-grid { grid-template-columns: repeat(2, 1fr); }
+      .prod-page { grid-template-columns: 1fr; }
+      .prod-photo { min-height: 240px; }
+      .prod-photo img { max-height: 340px; }
+      .prod-info h2 { font-size: 1.35rem; }
+      .prod-actions { flex-direction: column; }
+      .prod-actions button { width: 100%; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .benefits { grid-template-columns: 1fr; }
+      .hero-cta .hero-btn { flex: 1 1 140px; text-align: center; }
+      .sugg-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" id="top-bar"><span id="top-bar-text">⏱ HARDWARE Y PC ARMADAS A PEDIDO (3 A 5 DÍAS HÁBILES) • 🎮 JUEGOS DIGITALES ENTREGA INMEDIATA</span></div>
+
+  <header>
+    <div class="header-main">
+      <div class="brand" onclick="applyFilter('Todos', '', '', 'Todos los productos')">
+        <img src="logo.png" alt="Lomas Gamer" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <h1>LOMAS <span>GAMER</span></h1>
+          <p>Hardware • PC Armadas • Juegos PS4 & PS5</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="search" class="search-bar" placeholder="Buscar Ryzen, Mother, SSD, Monitor, Juego PS5..." oninput="onSearchInput()">
+        <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰ Categorías</button>
+        <button class="cart-btn" id="cart-btn" onclick="toggleCart()">🛒 Pedido (<span id="count">0</span>)</button>
+      </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <ul class="nav-list">
+          <li class="nav-item"><div class="nav-link home-link" onclick="goHome()">🏠 Inicio</div></li>
+          <li class="nav-item"><div class="nav-link" onclick="applyFilter('Todos','','','Todos los productos', this)">📦 Catálogo</div></li>
+          <li class="nav-item">
+            <div class="nav-link"><span class="nav-label" onclick="applyFilter('PC / Notebooks', '', '', 'PC / Notebooks', this)">PC / Notebooks</span><span class="arrow" onclick="toggleSub(this)">▼</span></div>
+            <ul class="dropdown">
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('PC / Notebooks', 'PC Gamer', '', 'PC Gamer', this)">PC Gamer / Armadas</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('PC / Notebooks', 'Mini PC', '', 'Mini PC', this)">Mini PC</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('PC / Notebooks', 'Notebooks', '', 'Notebooks', this)">Notebooks</div></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <div class="nav-link"><span class="nav-label" onclick="applyFilter('Juegos', '', '', 'Todos los Juegos Digitales', this)">Juegos Digitales</span><span class="arrow" onclick="toggleSub(this)">▼</span></div>
+            <ul class="dropdown">
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Juegos', 'PS5', '', 'Juegos Digitales PS5', this)">PlayStation 5 (PS5)</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Juegos', 'PS4', '', 'Juegos Digitales PS4', this)">PlayStation 4 (PS4)</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Juegos', 'PS Plus', '', 'PS Plus', this)">PS Plus</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Juegos', '', 'Oferta', 'Juegos en Oferta', this)">🔥 Juegos en Oferta</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Juegos', '', 'Estreno', 'Juegos Estreno', this)">✨ Juegos Estreno</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Juegos', '', 'Preventa', 'Juegos en Preventa', this)">⏳ Juegos en Preventa</div></li>
+            </ul>
+          </li>
+          <li class="nav-item"><div class="nav-link" onclick="applyFilter('Componentes', 'Monitores', '', 'Monitores', this)">🖥️ Monitores</div></li>
+          <li class="nav-item"><div class="nav-link" onclick="applyFilter('Componentes', 'Impresoras', '', 'Impresoras', this)">🖨️ Impresoras</div></li>
+          <li class="nav-item mega">
+            <div class="nav-link"><span class="nav-label" onclick="applyFilter('Componentes', '', '', 'Todos los Componentes', this)">Componentes</span><span class="arrow" onclick="toggleSub(this)">▼</span></div>
+            <ul class="dropdown">
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Procesadores', '', 'Procesadores', this)">Procesadores</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Motherboards', '', 'Motherboards', this)">Motherboards</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Memorias RAM', '', 'Memorias RAM', this)">Memorias RAM</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Almacenamiento', '', 'Almacenamiento', this)">Almacenamiento / SSD / HDD</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Fuentes', '', 'Fuentes', this)">Fuentes</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Gabinetes', '', 'Gabinetes', this)">Gabinetes</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Refrigeración', '', 'Refrigeración', this)">Refrigeración</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Monitores', '', 'Monitores', this)">Monitores</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Teclados', '', 'Teclados', this)">Teclados</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Mouse', '', 'Mouse', this)">Mouse</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Auriculares', '', 'Auriculares', this)">Auriculares</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Parlantes y Audio', '', 'Parlantes y Audio', this)">Parlantes y Audio</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Redes y Wi-Fi', '', 'Redes y Wi-Fi', this)">Redes y Wi-Fi</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Redes y Cables', '', 'Redes y Cables', this)">Redes y Cables</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Cables', '', 'Cables', this)">Cables</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Adaptadores', '', 'Adaptadores', this)">Adaptadores</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Cámaras y Seguridad', '', 'Cámaras y Seguridad', this)">Cámaras y Seguridad</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Impresoras', '', 'Impresoras', this)">Impresoras</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Energía y UPS', '', 'Energía y UPS', this)">Energía y UPS</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Proyectores', '', 'Proyectores', this)">Proyectores</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Tablets', '', 'Tablets', this)">Tablets</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Oficina', '', 'Oficina', this)">Oficina</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Accesorios', '', 'Accesorios', this)">Accesorios</div></li>
+              <li class="dropdown-item"><div class="dropdown-link" onclick="applyFilter('Componentes', 'Insumos', '', 'Insumos', this)">Insumos / Tintas</div></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero"><div class="hero-carousel" id="heroCarousel">
+    <div class="hero-slide active"><div class="hero-box"><div class="hero-text">
+        <span class="hero-badge">🔥 Oferta Bomba • Lomas Gamer</span>
+        <h2>Juegos y Hardware<br><span>al mejor precio,</span> <em>sin vueltas.</em></h2>
+        <p>Comprá juegos digitales PS4 / PS5, PC armadas y componentes. Pedido rápido por WhatsApp, pago en efectivo, transferencia o con Naranja X y entrega inmediata en los productos destacados.</p>
+        <div class="hero-cta">
+          <button class="hero-btn primary" onclick="applyFilter('Juegos','PS5','','Juegos Digitales PS5')">🎮 Juegos PS5</button>
+          <button class="hero-btn secondary" onclick="applyFilter('Juegos','','Oferta','Juegos en Oferta')">🔥 Ver ofertas</button>
+        </div></div>
+      <img class="hero-visual" src="hero-gamer.webp" alt="Setup gamer con PC, monitor y mando con luces neón">
+    </div></div>
+    <div class="hero-slide"><div class="hero-box"><div class="hero-text">
+        <span class="hero-badge">🖥️ PC Gamer • Armamos la tuya</span>
+        <h2>Armá tu <span>PC Gamer</span><br><em>a tu medida.</em></h2>
+        <p>PC armadas, componentes y asesoramiento por WhatsApp. Elegí tu presupuesto y te armamos la mejor config.</p>
+        <div class="hero-brands-logos">
+          <img src="logo-amd.png" alt="AMD" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-intel.png" alt="Intel" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-asrock.png" alt="ASRock" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-gigabyte.png" alt="Gigabyte" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-kingston.png" alt="Kingston" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-msi.png" alt="MSI" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-corsair.png" alt="Corsair" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="hero-cta">
+          <button class="hero-btn primary" onclick="applyFilter('PC / Notebooks','','','PC / Notebooks')">🖥️ Ver PC Armadas</button>
+          <button class="hero-btn secondary" onclick="applyFilter('Componentes','','','Todos los Componentes')">🧩 Ver Componentes</button>
+        </div></div>
+      <img class="hero-visual" src="hero-pc.webp" alt="PC Gamer con luces RGB, monitor y teclado">
+    </div></div>
+    <div class="hero-slide"><div class="hero-box"><div class="hero-text">
+        <span class="hero-badge">🎮 Consolas • PS4 y PS5</span>
+        <h2>Juegos <span>PS4 y PS5</span><br><em>entrega inmediata.</em></h2>
+        <p>Juegos digitales 100% originales, con garantía. Elegí Primaria o Secundaria y jugá hoy mismo.</p>
+        <div class="hero-brands-logos">
+          <img src="logo-ps4.png" alt="PS4" loading="lazy" onerror="this.style.display='none'">
+          <img src="logo-ps5.png" alt="PS5" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="hero-cta">
+          <button class="hero-btn primary" onclick="applyFilter('Juegos','PS5','','Juegos Digitales PS5')">🎮 Juegos PS5</button>
+          <button class="hero-btn secondary" onclick="applyFilter('Juegos','PS4','','Juegos Digitales PS4')">🎮 Juegos PS4</button>
+        </div></div>
+      <img class="hero-visual" src="hero-consolas.webp" alt="Setup gamer de consolas con TV, mandos y luces neón">
+    </div></div>
+    <div class="hero-controls">
+      <button class="hero-arrow" type="button" onclick="heroMove(-1)" aria-label="Anterior">‹</button>
+      <div class="hero-dots"><button type="button" class="hero-dot active" onclick="heroGo(0)" aria-label="Diapositiva 1"></button><button type="button" class="hero-dot" onclick="heroGo(1)" aria-label="Diapositiva 2"></button><button type="button" class="hero-dot" onclick="heroGo(2)" aria-label="Diapositiva 3"></button></div>
+      <button class="hero-arrow" type="button" onclick="heroMove(1)" aria-label="Siguiente">›</button>
+    </div>
+  </div></section>
+
+  <div class="benefits">
+    <div class="benefit"><img class="benefit-icon" src="icon-entrega.png" alt="Entrega inmediata"><div>Entrega inmediata<small>En productos destacados</small></div></div>
+    <div class="benefit"><img class="benefit-icon" src="icon-naranja.png" alt="Naranja X"><div>Naranja X<small>Efectivo / Transferencia • Débito / QR • Crédito</small></div></div>
+    <div class="benefit"><img class="benefit-icon" src="icon-whatsapp.png" alt="WhatsApp"><div>WhatsApp directo<small>Te confirmamos stock</small></div></div>
+  </div>
+
+
+  <div id="featured-wrap"></div>
+  <section id="product-page" style="display:none;"></section>
+  
+<section class="suggestions" id="suggestions"><div class="sugg-head"><h3>🖥️ Otros equipos que te pueden interesar</h3><p>PC armadas y notebooks de la categoría <b>PC / Notebooks</b>. Tocá uno y se abre su página destacada, igual que la de la Ryzen 7.</p></div><div class="sugg-grid" id="sugg-grid"></div><div class="sugg-actions"><button type="button" onclick="applyFilter('PC / Notebooks','','','PC / Notebooks')">Ver todos los equipos de PC / Notebooks →</button></div></section>
+
+  <div class="toolbar" id="catalog-toolbar">
+    <div id="active-filter-wrap">
+      <span class="filter-pill">📂 <span id="breadcrumb"><button type="button" class="crumb-btn" onclick="goHome()">🏠 Inicio</button><span class="crumb-sep">/</span><span class="crumb-current">Todos los productos</span></span><span id="filter-label" style="display:none">Todos los productos</span></span>
+    </div>
+    <div class="status-text" id="status">Sincronizando catálogo...</div>
+  </div>
+
+  <div class="side-toggle" id="side-toggle"><button type="button" onclick="toggleSideFilters()">🔎 Filtros: marca y precio</button></div>
+  <div class="catalog-layout" id="catalog-layout">
+    <aside class="side-filters" id="side-filters" aria-label="Filtros de Componentes"></aside>
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <!-- MODAL CARRITO -->
+  <div class="modal" id="cart-modal" onclick="if(event.target===this) toggleCart()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Tu Pedido / Consulta</h2>
+        <button class="close-btn" onclick="toggleCart()" aria-label="Cerrar pedido">&times;</button>
+      </div>
+      <div id="cart-list"></div>
+
+      <label for="pay-method" style="display:block;font-size:0.82rem;color:var(--muted);margin-top:0.9rem;">Forma de pago:</label>
+      <select id="pay-method" class="pay-select" onchange="updateCart()">
+        <option value="transf">Efectivo / Transferencia</option>
+        <option value="debito">Débito / QR Naranja X</option>
+        <option value="credito">Crédito Naranja X</option>
+      </select>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">En crédito, las cuotas las elegís al momento de procesar el pago.</p>
+
+      <div class="total"><span>Total Estimado:</span><span id="total">$0</span></div>
+
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;">
+        * Componentes y PC armadas a pedido (entrega en 3 a 5 días hábiles) previa confirmación de disponibilidad con proveedor.
+      </p>
+      <button class="wsp-btn" onclick="sendWsp()">📲 Consultar y Encargar por WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const WSP = "5493813150538";
+    const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXKsderyDJSazKpQhUKOSh90rdWCsUSsnOZS-wteGkH-iFXUFOmLJ4arAZLPh3214L0Xuz3KSmqnp4/pub?gid=569284275&single=true&output=csv";
+    const GAMES_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXKsderyDJSazKpQhUKOSh90rdWCsUSsnOZS-wteGkH-iFXUFOmLJ4arAZLPh3214L0Xuz3KSmqnp4/pub?gid=909856569&single=true&output=csv";
+    const PC_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXKsderyDJSazKpQhUKOSh90rdWCsUSsnOZS-wteGkH-iFXUFOmLJ4arAZLPh3214L0Xuz3KSmqnp4/pub?gid=402331256&single=true&output=csv";
+
+    const anuncios = [
+      "⏱ HARDWARE Y PC ARMADAS A PEDIDO (3 A 5 DÍAS HÁBILES) • 🎮 JUEGOS DIGITALES ENTREGA INMEDIATA",
+      "💳 EFECTIVO, TRANSFERENCIA, DÉBITO / QR Y CRÉDITO CON NARANJA X — SIN CUOTAS PUBLICADAS",
+      "📲 ASESORAMIENTO PERSONALIZADO PARA ARMAR TU PC — WHATSAPP 3813150538"
+    ];
+    let idxAnuncio = 0;
+    setInterval(() => {
+      const el = document.getElementById("top-bar-text");
+      if (!el) return;
+      el.classList.add("top-bar-out");
+      setTimeout(() => {
+        idxAnuncio = (idxAnuncio + 1) % anuncios.length;
+        el.innerText = anuncios[idxAnuncio];
+        el.classList.remove("top-bar-out");
+        el.classList.add("top-bar-in");
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("top-bar-in")));
+      }, 450);
+    }, 4500);
+
+    let items = [
+      { Seccion: "PC / Notebooks", Categoria: "PC Gamer", Producto: "PC Básica Económica (Ryzen 3)", Descripcion: "Procesador: AMD Ryzen 3 3200G / Motherboard: MSI A520M-A Pro / Memoria RAM: 8GB DDR4 3200MHz / Almacenamiento: SSD M.2 250GB NVMe / Fuente: 500W 80+ Bronze / Gabinete: Mlogix Sword RGB", Precio: 665850, Entrega: "A pedido (3 a 5 días hábiles)", Imagen: "" },
+      { Seccion: "PC / Notebooks", Categoria: "PC Gamer", Producto: "PC Gamer Potente (Ryzen 7)", Descripcion: "Procesador: AMD Ryzen 7 5700G / Motherboard: Gigabyte B550M-K / Memoria RAM: 16GB DDR4 3200MHz / Almacenamiento: SSD M.2 1TB PCIe 4.0 / Fuente: Corsair CX650 80+ Bronze / Gabinete: Raptor Vortex RGB", Precio: 1596200, Entrega: "A pedido (3 a 5 días hábiles)", Imagen: "" },
+      { Seccion: "Componentes", Categoria: "Procesadores", Producto: "MICRO - AMD - RYZEN 3 3200G 3.6GHZ SAM4", Descripcion: "Arquitectura: Zen+ / Núcleos: 4 / Hilos: 4 / Gráficos integrados: Radeon Vega 8 / Socket: AM4", Precio: 158700, Entrega: "A pedido (3 a 5 días hábiles)", Imagen: "" },
+      { Seccion: "Componentes", Categoria: "Procesadores", Producto: "MICRO - AMD - RYZEN 7 5700G 4.6GHZ SAM4", Descripcion: "Núcleos: 8 / Hilos: 16 / Frecuencia Boost: hasta 4.6GHz / Gráficos: Radeon Vega 8 / Socket: AM4", Precio: 514050, Entrega: "A pedido (3 a 5 días hábiles)", Imagen: "" },
+      { Seccion: "Componentes", Categoria: "Almacenamiento", Producto: "SSD - M2 - HIKSEMI - 1024GB PCIE 4.0 FUTURE", Descripcion: "Capacidad: 1TB (1024GB) / Interfaz: M.2 NVMe PCIe 4.0 / Alta velocidad de lectura y escritura", Precio: 402500, Entrega: "A pedido (3 a 5 días hábiles)", Imagen: "" },
+      { Seccion: "Juegos", Categoria: "PS5", Producto: "Forza Horizon 6 (Preventa PS5)", Descripcion: "Juego digital 100% original - Entrega inmediata - Garantía incluida", Precio: 64980, Entrega: "Entrega inmediata", Imagen: "", Precios: [{rotulo:"PS5 • PRIMARIA", monto:64980},{rotulo:"PS5 • SECUNDARIA", monto:55176}], Oferta: false }
+    ];
+
+    let filtro = { sec: "Todos", cat: "", kw: "", label: "Todos los productos" };
+    let carrito = [];
+
+    function parsePrice(val) {
+      if (typeof val === "number") return val;
+      if (!val) return 0;
+      let clean = String(val).replace(/[^0-9,.-]/g, "");
+      if (clean.includes(",") && clean.includes(".")) {
+        clean = clean.replace(/\./g, "").replace(",", ".");
+      } else if (clean.includes(",")) {
+        clean = clean.replace(",", ".");
+      }
+      return parseFloat(clean) || 0;
+    }
+
+    function pesos(n) {
+      return "$" + Math.round(parsePrice(n)).toLocaleString("es-AR");
+    }
+    // Precios finales desde la planilla. Juegos no usan estas columnas.
+    function payOptions(prod){
+      if(prod.Precios && prod.Precios.length) return [{key:"transf", label:"Precio", total:parsePrice(prod.Precio), note:""}];
+      const raw=[
+        {key:"transf", label:"Efectivo / Transferencia", total:parsePrice(prod.Precio_Transf || prod.Precio), note:"Precio base"},
+        {key:"debito", label:"Débito / QR Naranja X", total:parsePrice(prod.Precio_Debito_QR), note:"Débito y QR"},
+        {key:"credito", label:"Crédito Naranja X", total:parsePrice(prod.Precio_Lista), note:"Cuotas a elegir al pagar"}
+      ];
+      const out=[];
+      raw.forEach(o=>{ if(o.total>0 && !out.some(x=>x.total===o.total)) out.push(o); });
+      return out.length ? out : [{key:"transf", label:"Precio", total:parsePrice(prod.Precio), note:""}];
+    }
+    function payPriceFor(prod, key){
+      const o=payOptions(prod).find(x=>x.key===key);
+      return o ? o.total : parsePrice(prod.Precio);
+    }
+    function cartPayKey(){ const el=document.getElementById("pay-method"); return el ? el.value : "transf"; }
+    function cartPayLabel(){
+      const el=document.getElementById("pay-method");
+      return el ? el.options[el.selectedIndex].text : "Efectivo / Transferencia";
+    }
+
+    function getIcon(cat, prod) {
+      const s = (cat + " " + prod).toLowerCase();
+      if (s.includes("pc ") || s.includes("armada")) return "🖥️";
+      if (s.includes("micro") || s.includes("ryzen") || s.includes("intel") || s.includes("procesador")) return "🧠";
+      if (s.includes("mother")) return "🔌";
+      if (s.includes("memoria") || s.includes("ddr")) return "📏";
+      if (s.includes("ssd") || s.includes("disco") || s.includes("almacenamiento")) return "💾";
+      if (s.includes("monitor")) return "🖥️";
+      if (s.includes("juego") || s.includes("ps5") || s.includes("ps4")) return "🎮";
+      if (s.includes("fuente") || s.includes("ups") || s.includes("estabilizador")) return "⚡";
+      if (s.includes("cable") || s.includes("redes") || s.includes("router") || s.includes("switch") || s.includes("wi-fi") || s.includes("wifi")) return "🌐";
+      if (s.includes("teclado")) return "⌨️";
+      if (s.includes("mouse")) return "🖱️";
+      if (s.includes("auricular")) return "🎧";
+      if (s.includes("parlante") || s.includes("audio")) return "🔊";
+      if (s.includes("cámara") || s.includes("camara") || s.includes("seguridad")) return "📹";
+      if (s.includes("impresora") || s.includes("tinta")) return "🖨️";
+      if (s.includes("tablet")) return "📱";
+      if (s.includes("proyector")) return "📽️";
+      if (s.includes("cooler") || s.includes("ventilador") || s.includes("refriger")) return "❄️";
+      if (s.includes("adaptador") || s.includes("conversor")) return "🔌";
+      if (s.includes("gabinete")) return "🧊";
+      return "📦";
+    }
+
+
+    // --- Catálogo de juegos digitales (2° Sheet) ---
+    // Estructura del Sheet: portada, título y 2 bloques de precios.
+    // Bloque 1 (precio-rotulo / precio-monto + "2") = precio de PS5.
+    // Bloque 2 (precio-rotulo 3 / precio-monto 3 + "4") = precio de PS4.
+    // Si la portada/título ya es de PS4, el bloque 1 también es PS4.
+    // PS Plus no lleva consola: se muestran sus rótulos tal cual.
+    function mapGamesRow(r) {
+      const keys = Object.keys(r);
+      const normKey = k => k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+      const normKeys = keys.map(k => ({orig:k, n:normKey(k)}));
+      const pick = (...subs) => {
+        for (const s of subs) {
+          const hit = normKeys.find(x => x.n.includes(s));
+          if (hit) return String(r[hit.orig] || "").trim();
+        }
+        return "";
+      };
+      const titulo = pick("titulo","nombre del juego","nombre","juego","producto");
+      if (!titulo) return null;
+      const portada = pick("portada","imagen","foto","cover","link imagen","url imagen");
+      const selloRaw = (() => {
+        const exact = keys.find(k => k.toLowerCase().replace(/[\s_-]+/g,"") === "selloorigentexto");
+        if (exact) return String(r[exact] || "").trim();
+        return pick("sello","oferta","promo","etiqueta");
+      })();
+      const sello = selloRaw;
+      const selloLow = sello.toLowerCase();
+      const tituloLow = titulo.toLowerCase();
+      const selloTipo = /preventa|pre-venta|pre venta/.test(selloLow) || /preventa|pre-venta|pre venta/.test(tituloLow) ? "PREVENTA" : /estreno|lanzamiento|nuevo/.test(selloLow) || /estreno|lanzamiento/.test(tituloLow) ? "ESTRENO" : /oferta|promo|descuento|sale/.test(selloLow) ? "OFERTA" : (sello ? "SELLO" : "");
+      const fechaMatch = sello.match(/(\d{1,2}[\/\-.]\d{1,2}(?:[\/\-.]\d{2,4})?)/);
+      const selloFecha = fechaMatch ? fechaMatch[1].trim() : "";
+      const selloTexto = selloTipo ? (selloTipo + (selloFecha ? " \u2022 " + selloFecha : "")) : "";
+      const selloFinal = selloTexto || (selloTipo ? selloTipo : "");
+      const hayPlus = /plus/i.test(titulo);
+      const esPS4 = /ps4/i.test(titulo) || /-ps4[-.]/.test(portada.toLowerCase());
+      const pares = [];
+      const pushPar = (consola, base, monto) => {
+        const m = parsePrice(monto);
+        if (!base || m <= 0) return;
+        const rot = consola ? (consola + " • " + base.toUpperCase().trim()) : base.toUpperCase().trim();
+        pares.push({ rotulo: rot, monto: m, consola: consola || "" });
+      };
+      // Formato EXPLICITO: columnas "PS5 Primaria", "PS5 Secundaria", "PS4 Primaria", "PS4 Secundaria".
+      const explicit = [];
+      normKeys.forEach(x => {
+        const hasConsola = /(ps\s*4|ps\s*5|play\s*4|play\s*5)/.test(x.n);
+        const hasTipo = /(primaria|secundaria|plus|standard|deluxe|ultimate|edicion|base)/.test(x.n);
+        if (hasConsola && hasTipo && !x.n.includes("sello") && !x.n.includes("oferta")) explicit.push(x);
+      });
+      if (explicit.length) {
+        explicit.forEach(x => {
+          const consola = /ps\s*4|play\s*4/.test(x.n) ? "PS4" : (/ps\s*5|play\s*5/.test(x.n) ? "PS5" : "");
+          const base = (x.n.match(/(primaria|secundaria|plus|standard|deluxe|ultimate|edicion|base)/)||[""])[0];
+          pushPar(hayPlus ? "" : consola, base || "PRIMARIA", r[x.orig]);
+        });
+      } else {
+        // Formato VIEJO: pares rotulo/monto (rotulo, rotulo 2, rotulo 3... / monto, monto 2...)
+        const rotulos = keys.filter(k => normKey(k).includes("rotulo"));
+        const montos = keys.filter(k => normKey(k).includes("monto") || normKey(k).includes("precio"));
+        // Si hay columnas genericas "precio ps5", "precio ps4", "primaria", "secundaria" sueltas:
+        if (!rotulos.length) {
+          const cands = normKeys.filter(x => /primaria|secundaria/.test(x.n));
+          cands.forEach(x => {
+            let consola = "";
+            if (/ps\s*4|play\s*4/.test(x.n)) consola = "PS4";
+            else if (/ps\s*5|play\s*5/.test(x.n)) consola = "PS5";
+            else consola = esPS4 ? "PS4" : "PS5";
+            pushPar(hayPlus ? "" : consola, /secundaria/.test(x.n) ? "SECUNDARIA" : "PRIMARIA", r[x.orig]);
+          });
+        }
+        rotulos.forEach((rk, i) => {
+          const base = String(r[rk] || "").toUpperCase().trim();
+          const rkNorm = normKey(rk);
+          // Consola desde el ENCABEZADO del rotulo: "PS4-Rotulo-1" -> PS4, "PS5-Rotulo-1" -> PS5
+          const consolaHeader = /ps\s*4|play\s*4/.test(rkNorm) ? "PS4" : (/ps\s*5|play\s*5/.test(rkNorm) ? "PS5" : "");
+          // Numero del par: "Rotulo-1" -> 1, "Rotulo-2" -> 2
+          const numMatch = rkNorm.match(/(\d+)\s*$/);
+          const num = numMatch ? numMatch[1] : "";
+          // Precio que corresponde a ESTE rotulo: misma consola + mismo numero ("PS4-precio-1" para "PS4-Rotulo-1")
+          let montoKey = null;
+          if (consolaHeader && num) {
+            const want = consolaHeader.toLowerCase().replace(/\s+/g,"");
+            montoKey = montos.find(mk => { const mn = normKey(mk); const mc = /ps\s*4|play\s*4/.test(mn) ? "ps4" : (/ps\s*5|play\s*5/.test(mn) ? "ps5" : ""); const mm = mn.match(/(\d+)\s*$/); return mc === want && mm && mm[1] === num; });
+          }
+          if (!montoKey) montoKey = montos[i];
+          const monto = parsePrice(r[montoKey]);
+          if (!base || monto <= 0) return;
+          let consola = "";
+          if (/ps\s*4|play\s*4/.test(base.toLowerCase())) consola = "PS4";
+          else if (/ps\s*5|play\s*5/.test(base.toLowerCase())) consola = "PS5";
+          else if (consolaHeader) consola = consolaHeader;
+          else consola = hayPlus ? "" : (esPS4 ? "PS4" : "PS5");
+          if (/PS\s*4|PS\s*5/.test(base)) pushPar("", base, monto);
+          else pushPar(consola, base, monto);
+        });
+      }
+      // REGLA PROVEEDOR: si PS5 esta vacio y solo vinieron precios en PS4, se asumen como PS5.
+      // EXCEPCION: si el titulo dice PS4 (o la portada es de PS4), es PS4 de verdad y NO se convierte.
+      if (!hayPlus && !esPS4 && pares.length && !pares.some(x => x.consola === "PS5") && pares.some(x => x.consola === "PS4")) {
+        pares.forEach(x => { if (x.consola === "PS4") { x.consola = "PS5"; x.rotulo = x.rotulo.replace(/PS\s*4/i, "PS5"); } });
+      }
+      if (!pares.length) return null;
+      const unicos = pares.filter((pr, i) => pares.findIndex(x => x.rotulo === pr.rotulo && x.monto === pr.monto) === i);
+      const vistos = {};
+      unicos.forEach(pr => { vistos[pr.rotulo] = (vistos[pr.rotulo] || 0) + 1; if (vistos[pr.rotulo] > 1) pr.rotulo += " (2° OPCIÓN)"; });
+      const consolas = [...new Set(unicos.map(x => x.consola).filter(Boolean))];
+      const categoria = hayPlus ? "PS Plus" : (consolas.length > 1 ? consolas.join(" / ") : (consolas[0] || "PS5"));
+      const oferta = selloTipo === "OFERTA" || /oferta/i.test(titulo);
+      return {
+        Seccion: "Juegos", Categoria: categoria, Producto: titulo,
+        Descripcion: "Juego digital 100% original - Entrega inmediata - Garantía incluida" + (oferta ? " • ¡OFERTA!" : ""),
+        Precio: unicos[0].monto, Entrega: "Entrega inmediata", Imagen: portada,
+        Precios: unicos.map(x => ({ rotulo: x.rotulo, monto: x.monto })), Oferta: oferta, Sello: selloFinal, SelloTipo: selloTipo, SelloFecha: selloFecha
+      };
+    }
+
+    function parseCSV(text) {
+      text = String(text || "").replace(/^\uFEFF/, "");
+      const delim = (text.split("\n")[0] || "").split(";").length > (text.split("\n")[0] || "").split(",").length ? ";" : ",";
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === delim && !inQuotes) { row.push(cur); cur = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (cur !== "" || row.length > 0) { row.push(cur); rows.push(row); row = []; cur = ""; }
+        } else { cur += ch; }
+      }
+      if (cur !== "" || row.length > 0) { row.push(cur); rows.push(row); }
+      // Reparar filas partidas por saltos de línea sin comillas dentro de una celda:
+      // si una fila tiene menos columnas que el encabezado, unirla con la siguiente.
+      const ncol = rows[0].length;
+      const fixed = [];
+      for (let r = 1; r < rows.length; r++) {
+        let row = rows[r].slice();
+        while (row.length < ncol && r + 1 < rows.length) {
+          r++;
+          const nxt = rows[r];
+          row[row.length - 1] = (row[row.length - 1] || "") + " " + (nxt[0] || "");
+          for (let k = 1; k < nxt.length; k++) row.push(nxt[k]);
+        }
+        fixed.push(row);
+      }
+      rows.splice(1, rows.length - 1, ...fixed);
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = String(r[idx] || "").replace(/\s+/g, " ").trim());
+        return obj;
+      });
+    }
+
+    const CATALOG_CACHE_KEY = "lomas_catalog_v1";
+    function loadCatalogCache(){ try{ const raw=localStorage.getItem(CATALOG_CACHE_KEY); if(!raw) return false; const data=JSON.parse(raw); if(!data || !Array.isArray(data.items) || !data.items.length) return false; items=data.items; return true; }catch(e){ return false; } }
+    function saveCatalogCache(){ try{ localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({savedAt:Date.now(), items:items})); }catch(e){} }
+    function buildItemsFromSheets(hardware, pcNotebooks, juegos){
+      const baseJuegos = items.filter(x => x.Seccion === "Juegos");
+      if(!hardware.length && !juegos.length && !pcNotebooks.length) return null;
+      const isPC = (x) => String(x.Seccion || "").toLowerCase().replace(/\s+/g, " ").trim() === "pc / notebooks";
+      const hardwareSinPC = hardware.filter(x => !isPC(x)); const pcFinal = pcNotebooks.length ? pcNotebooks : hardware.filter(isPC);
+      return [...hardwareSinPC, ...pcFinal, ...(juegos.length ? juegos : baseJuegos)];
+    }
+    async function fetchSheet(url, mapFn){ const res = await fetch(url + "&t=" + Date.now()); if(!res.ok) throw new Error("HTTP " + url); const parsed = parseCSV(await res.text()); return mapFn ? parsed.map(mapFn).filter(Boolean) : parsed.filter(x => x.Producto && parsePrice(x.Precio) > 0); }
+    async function init() {
+      const hadCache = loadCatalogCache();
+      if(hadCache){ currentFeatured='f0'; renderFeatured(); render(); renderSuggestions(); const st=document.getElementById("status"); if(st) st.innerText="Mostrando catálogo guardado \u2022 actualizando precios..."; }
+      const pcPromise = fetchSheet(PC_CSV).catch(()=>[]); const hwPromise = fetchSheet(SHEET_CSV).catch(()=>[]); const gamesPromise = fetchSheet(GAMES_CSV, mapGamesRow).catch(()=>[]);
+      pcPromise.then(pcNotebooks=>{ if(!pcNotebooks.length) return; const isPC = (x) => String(x.Seccion || "").toLowerCase().replace(/\s+/g, " ").trim() === "pc / notebooks"; items=[...items.filter(x=>!isPC(x)), ...pcNotebooks]; renderFeatured(); renderSuggestions(); });
+      const [hardware, pcNotebooks, juegos] = await Promise.all([hwPromise, pcPromise, gamesPromise]);
+      const msgJuegos = juegos.length ? (" + " + juegos.length + " juegos digitales") : " (juegos sin sincronizar: mostrando respaldo)";
+      const built = buildItemsFromSheets(hardware, pcNotebooks, juegos);
+      if(built){ const prevFeatured = currentFeatured; items = built; if(!featuredList().some((_,i)=>"f"+i===prevFeatured)) currentFeatured='f0'; saveCatalogCache(); document.getElementById("status").innerText = "Catálogo sincronizado en vivo (" + items.length + " productos" + (hardware.length ? "" : " - hardware sin sincronizar") + msgJuegos + ")"; }
+      else if(!hadCache){ document.getElementById("status").innerText = "Modo local activo (" + items.length + " productos)"; }
+      else { const st=document.getElementById("status"); if(st) st.innerText="Mostrando catálogo guardado \u2022 no se pudo actualizar ahora"; }
+      renderFeatured(); render(); renderSuggestions(); setTimeout(renderSuggestions, 800);
+    }
+
+    function toggleMobileNav() {
+      const nav = document.getElementById("navbar");
+      if (!nav) return;
+      nav.classList.toggle("mobile-open");
+      nav.classList.toggle("open");
+    }
+
+    function toggleSub(el) { if (window.innerWidth <= 820) { const li = el.closest(".nav-item"); if (li) li.classList.toggle("open"); } }
+
+
+    function onSearchInput() {
+      const s = document.getElementById("search");
+      const btn = document.getElementById("search-clear");
+      const hasVal = !!(s && s.value.trim());
+      if (btn) btn.classList.toggle("visible", !!(s && s.value.length > 0));
+      if (hasVal) showCatalog();
+      render();
+    }
+    function clearSearch() {
+      const s = document.getElementById("search");
+      const btn = document.getElementById("search-clear");
+      if (s) s.value = "";
+      if (btn) btn.classList.remove("visible");
+      render();
+      if (s) s.focus();
+    }
+
+    function escJs(s){ return String(s==null?"":s).replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
+    function renderBreadcrumb(){
+      const sec = filtro.sec, cat = filtro.cat, kw = filtro.kw, label = filtro.label;
+      const secNames = { 'Juegos': 'Juegos Digitales', 'Componentes': 'Componentes', 'PC / Notebooks': 'PC / Notebooks', 'Todos': 'Todos' };
+      const secAll = { 'Juegos': 'Todos los Juegos Digitales', 'Componentes': 'Todos los Componentes', 'PC / Notebooks': 'PC / Notebooks', 'Todos': 'Todos los productos' };
+      const bc = document.getElementById('breadcrumb'); if(!bc) return;
+      let h = '<button type="button" class="crumb-btn" onclick="goHome()">🏠 Inicio</button>';
+      const add = (text, onclick, current) => { h += '<span class="crumb-sep">/</span>' + (current ? '<span class="crumb-current">'+text+'</span>' : '<button type="button" class="crumb-btn" onclick="'+onclick+'">'+text+'</button>'); };
+      if (sec === 'Todos') { add('Todos', "applyFilter('Todos','','','Todos los productos')", !cat && !kw); }
+      else {
+        const secName = secNames[sec] || sec;
+        add(secName, "applyFilter('"+escJs(sec)+"','','','"+escJs(secAll[sec]||secName)+"')", !cat && !kw);
+        if (cat) add(cat, "applyFilter('"+escJs(sec)+"','"+escJs(cat)+"','','"+escJs(cat)+"')", !kw);
+        if (kw) add(label || kw, "applyFilter('"+escJs(sec)+"','"+escJs(cat)+"','"+escJs(kw)+"','"+escJs(label)+"')", true);
+      }
+      bc.innerHTML = h;
+    }
+
+    document.addEventListener("DOMContentLoaded", ()=>{ const _n=document.getElementById("navbar"); if(_n){ _n.addEventListener("mouseleave", ()=>{ _n.classList.remove("menu-closed"); }); } });
+    function applyFilter(sec, cat, kw, label, el) {
+      try{ if(typeof closeProductPage==="function"){ const pp=document.getElementById("product-page"); if(pp && pp.style.display!=="none" && pp.innerHTML.trim()) closeProductPage(); } }catch(e){}
+      try{ const zo=document.getElementById("zoom-overlay"); if(zo) zo.classList.remove("open"); }catch(e){}
+      const _nav = document.getElementById("navbar"); if (_nav) { _nav.classList.remove("mobile-open"); _nav.classList.remove("open"); }
+      document.querySelectorAll(".nav-item.open").forEach(n => n.classList.remove("open"));
+      if (_nav) { _nav.classList.add("menu-closed"); clearTimeout(window._menuCloseTimer); window._menuCloseTimer = setTimeout(()=>{ _nav.classList.remove("menu-closed"); }, 700); }
+      filtro = { sec, cat, kw, label };
+      try{ sideBrands=[]; sideMin=""; sideMax=""; document.getElementById("catalog-layout").classList.remove("side-open"); }catch(e){}
+      document.getElementById("filter-label").innerText = label;
+      try{ renderBreadcrumb(); }catch(e){}
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (el) {
+        const topItem = el.closest(".nav-item");
+        if (topItem) topItem.classList.add("active");
+      }
+      document.getElementById("navbar").classList.remove("mobile-open");
+      document.querySelectorAll('.featured-pc').forEach(sec=>{ sec.style.display='none'; });
+      const sg2=document.getElementById('suggestions'); if(sg2) sg2.style.display='none';
+      const tb=document.getElementById('catalog-toolbar'); if(tb) tb.style.display='';
+      const gg=document.getElementById('grid'); if(gg) gg.style.display='';
+      render();
+      // Subir al catalogo para que se vea lo filtrado (fix Comprá rápido / Hero / Menú)
+      const _dest = document.getElementById('catalog-toolbar') || document.getElementById('grid');
+      if (_dest) {
+        const _y = _dest.getBoundingClientRect().top + window.scrollY - 110;
+        window.scrollTo({ top: _y < 0 ? 0 : _y, behavior: 'smooth' });
+      }
+    }
+
+
+    function goHome(){ try{ sessionStorage.removeItem('lomas_filter'); localStorage.removeItem('lomas_filter'); }catch(e){} window.location.href = window.location.origin + window.location.pathname + '?v=' + Date.now(); }
+    let heroIdx = 0, heroTimer = null;
+    function heroShow(n){ const slides = document.querySelectorAll(".hero-slide"); const dots = document.querySelectorAll(".hero-dot"); if(!slides.length) return; heroIdx = (n + slides.length) % slides.length; slides.forEach((s,i)=>s.classList.toggle("active", i===heroIdx)); dots.forEach((d,i)=>d.classList.toggle("active", i===heroIdx)); }
+    function heroMove(d){ heroShow(heroIdx + d); heroRestart(); }
+    function heroGo(n){ heroShow(n); heroRestart(); }
+    function heroRestart(){ clearInterval(heroTimer); heroTimer = setInterval(()=>heroShow(heroIdx+1), 6000); }
+    let currentFeatured = 'f0';
+    function escHtml(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function featuredList(){ return items.filter(p=>String(p.Destacada||"").toLowerCase().trim()==="destacada"); }
+    function featuredKeyForProduct(prod){ const list=featuredList(); const idx=list.findIndex(p=>p.Producto===prod); return idx>=0 ? ('f'+idx) : null; }
+    function featuredPay(p){
+      return payOptions(p).map(o=>({label:o.label, price:pesos(o.total), note:o.note, total:o.total, key:o.key}));
+    }
+    function featuredComponents(p){
+      const raw=String(p.Descripcion||"");
+      const parts=raw.split(/\s*[\u2022\/|]\s*/).map(s=>s.trim()).filter(Boolean);
+      const comps=[], longText=[];
+      const labelFor=s=>{
+        const l=s.toLowerCase();
+        if(l.includes("procesador")||l.includes("micro")||l.includes("ryzen")||l.includes("celeron")||l.includes("core i")||l.includes("intel")) return "Procesador";
+        if(l.includes("mother")||l.includes("gigabyte")||l.includes("msi")||l.includes("placa")) return "Mother";
+        if(l.includes("memoria")||l.includes("ram")||l.includes("ddr")) return "Memoria";
+        if(l.includes("ssd")||l.includes("disco")||l.includes("almacenamiento")||l.includes("m.2")||l.includes("nvme")) return "Almacenamiento";
+        if(l.includes("fuente")||l.includes("corsair")||l.includes("volt")||l.includes("magnumtech")) return "Fuente";
+        if(l.includes("gabinete")) return "Gabinete";
+        if(l.includes("cooler")) return "Cooler";
+        if(l.includes("pantalla")) return "Pantalla";
+        if(l.includes("gr\u00e1ficos")||l.includes("grafica")||l.includes("vega")||l.includes("radeon")) return "Gr\u00e1ficos";
+        if(l.includes("sistema")||l.includes("windows")) return "Sistema";
+        return "Componente";
+      };
+      parts.forEach(s=>{
+        if(s.length>95) longText.push(s);
+        else comps.push({label:labelFor(s), value:s});
+      });
+      return {comps, longText};
+    }
+    function renderFeatured(){
+      const wrap=document.getElementById("featured-wrap"); if(!wrap) return;
+      const list=featuredList();
+      if(!list.length){ wrap.innerHTML=""; return; }
+      if(!list.some((_,i)=>"f"+i===currentFeatured)) currentFeatured="f0";
+      wrap.innerHTML=list.map((p,i)=>{
+        const key="f"+i;
+        const img=String(p.Imagen2||p.Imagen||"");
+        const {comps,longText}=featuredComponents(p);
+        const pays=featuredPay(p);
+        const name=String(p.Producto||"");
+        const m=name.match(/^(.*?)\s*(\(.*\))\s*$/);
+        const titleHtml=m ? escHtml(m[1])+' <span>'+escHtml(m[2])+'</span>' : escHtml(name);
+        const isNotebook=/notebook|tablet/i.test(String(p.Categoria||"")+" "+name);
+        const badge=isNotebook ? "\uD83D\uDCBB NOTEBOOK DESTACADA \u2022 LOMAS GAMER" : "\u2B50 PC ARMADA DESTACADA \u2022 LOMAS GAMER";
+        const intro=longText.length ? escHtml(longText.join(" ")) : "Armada, testeada y con garant\u00eda. Pedila por WhatsApp.";
+        const ent=escHtml(p.Entrega||"A pedido (3 a 5 d\u00edas h\u00e1biles)");
+        return '<section class="featured-pc" id="featured-'+key+'" data-featured="'+key+'" style="'+(key===currentFeatured?"":"display:none;")+'">'
+          +'<div class="featured-head"><span class="featured-badge">'+badge+'</span><h2>'+titleHtml+'</h2><p>'+intro+' Entrega: '+ent+'.</p></div>'
+          +'<div class="featured-grid"><div class="featured-photo">'+(img.startsWith("http")?'<img src="'+escHtml(img)+'" alt="'+escHtml(name)+'" fetchpriority="'+(i===0?'high':'auto')+'" loading="'+(i===0?'eager':'lazy')+'">':'')+'<span class="featured-tag">'+(i===0?'\uD83D\uDD25 La m\u00e1s pedida':'\u2B50 Destacada')+'</span></div>'
+          +'<div class="featured-info"><h3>Componentes</h3><ul class="specs">'+(comps.length?comps.map(c=>'<li><span>'+escHtml(c.value)+'</span></li>').join(""):'<li><span>Consultar por WhatsApp</span></li>')+'</ul>'
+          +'<div class="featured-perf"><span>\uD83C\uDFAE Juegos fluidos</span><span>\uD83C\uDFA8 Edici\u00f3n y dise\u00f1o</span><span>\uD83D\uDEE1\uFE0F Garant\u00eda</span></div></div></div>'
+          +'<h3 class="pay-title">\uD83D\uDCB3 Precios según forma de pago</h3><div class="pay-grid">'+pays.map((pay,pi)=>'<button type="button" class="pay-card'+(pi===0?' selected':'')+'" data-pay-label="'+escHtml(pay.label)+'" data-pay-key="'+escHtml(pay.key||'')+'" data-pay-price="'+escHtml(pay.price)+'" onclick="selectPay(this)"><span class="pay-name">'+escHtml(pay.label)+'</span><span class="pay-price">'+escHtml(pay.price)+'</span><span class="pay-note">'+escHtml(pay.note)+'</span><span class="pay-cta">'+(pi===0?'\u2713 Elegido':'Elegir')+'</span></button>').join("")+'</div>'
+          +'<div class="featured-actions"><button class="featured-wsp" type="button" onclick="orderFeatured(this)">\uD83D\uDCAC Pedir por WhatsApp</button><button class="featured-catalog" type="button" onclick="showCatalog()">\uD83D\uDED2 Ver todo el cat\u00e1logo \u2193</button>'+(i>0?'<button class="featured-catalog" type="button" onclick="showFeaturedPage(\'f0\', true)">\u2190 Volver a la primera destacada</button>':'')+'</div>'
+          +'<p class="featured-note">Precios finales de planilla. En crédito, las cuotas las elegís al momento de procesar el pago.</p></section>';
+      }).join("");
+    }
+    function showFeaturedPage(key, doScroll){
+      currentFeatured = key || 'f0'; renderFeatured();
+      const sg=document.getElementById("suggestions"); if(sg) sg.style.display="";
+      const tb=document.getElementById("catalog-toolbar"); if(tb) tb.style.display="none";
+      const g=document.getElementById("grid"); if(g) g.style.display="none";
+      renderSuggestions();
+      if(doScroll!==false){ const el=document.getElementById("featured-"+currentFeatured); if(el){ const headerH=(document.querySelector("header")?document.querySelector("header").offsetHeight:0)+16; const y=el.getBoundingClientRect().top+window.scrollY-headerH; window.scrollTo({top:y,behavior:'smooth'}); } }
+    }
+    function showFeatured(){ showFeaturedPage('f0', false); }
+    function selectPay(btn){ const sec=btn.closest(".featured-pc"); if(!sec) return; sec.querySelectorAll(".pay-card").forEach(c=>{c.classList.remove("selected"); const cta=c.querySelector(".pay-cta"); if(cta) cta.innerText="Elegir";}); btn.classList.add("selected"); const cta=btn.querySelector(".pay-cta"); if(cta) cta.innerText="✓ Elegido"; }
+    function showCatalog(){ try{ const pp=document.getElementById("product-page"); if(pp && pp.innerHTML.trim()) closeProductPage(); }catch(e){} document.querySelectorAll(".featured-pc").forEach(sec=>{sec.style.display="none";}); const sg=document.getElementById("suggestions"); if(sg) sg.style.display="none"; const tb=document.getElementById("catalog-toolbar"); if(tb) tb.style.display=""; const g=document.getElementById("grid"); if(g) g.style.display=""; document.getElementById("grid").scrollIntoView({behavior:'smooth'}); }
+    function orderFeatured(btn){ const sec=btn.closest(".featured-pc"); const title=sec?sec.querySelector(".featured-head h2").innerText.trim():"Equipo destacado"; const sel=sec?sec.querySelector(".pay-card.selected"):null; const price=sel?sel.dataset.payPrice:""; const specs=sec?Array.from(sec.querySelectorAll(".specs li")).map(li=>li.innerText.replace(/\n/g," ")).join(" | "):""; const label=sel?sel.dataset.payLabel:"Efectivo / Transferencia"; const msg="Hola Lomas Gamer! Quiero "+title+" - "+specs+". Forma de pago: "+label+" - "+price+". ¿Me confirmás stock?"; window.open("https://wa.me/5493813150538?text="+encodeURIComponent(msg),"_blank"); }
+    function renderSuggestions(){
+      const wrap=document.getElementById("sugg-grid"); if(!wrap) return;
+      if(typeof items==="undefined"||!items||!items.length){ wrap.innerHTML="<p style='color:#cbd5e1;'>Cargando equipos...</p>"; return; }
+      const list=featuredList().filter((p,i)=>("f"+i)!==currentFeatured);
+      if(!list.length){ wrap.innerHTML="<p style='color:#cbd5e1;'>Próximamente más equipos destacados acá.</p>"; return; }
+      wrap.innerHTML="";
+      list.forEach(p=>{
+        const idx=items.indexOf(p); const key=featuredKeyForProduct(p.Producto); const imgSrc=(p.Imagen2||p.Imagen||"");
+        const img=(imgSrc && String(imgSrc).startsWith("http"))?`<img class="sugg-img" src="${imgSrc}" alt="${p.Producto}" loading="lazy" onerror="this.outerHTML='<div class=\'sugg-icon\'>🖥️</div>'">`:`<div class="sugg-icon">🖥️</div>`;
+        const card=document.createElement("div"); card.className="sugg-card";
+        card.onclick=(e)=>{ e.preventDefault(); if(key){ showFeaturedPage(key,true); } };
+        card.innerHTML=img+`<div class="sugg-body"><span class="sugg-cat">${p.Categoria||"PC / Notebooks"}</span><h4>${p.Producto}</h4><p>${p.Descripcion||""}</p><div class="sugg-price">${typeof pesos==="function"?pesos(p.Precio):("$"+p.Precio)}</div><button type="button" class="sugg-btn" onclick="event.preventDefault(); event.stopPropagation(); showFeaturedPage('${key}', true)">Ver página destacada →</button></div>`;
+        wrap.appendChild(card);
+      });
+    }
+    document.addEventListener("DOMContentLoaded", ()=>{ heroRestart(); const c=document.getElementById("heroCarousel"); if(c){ c.addEventListener("mouseenter", ()=>clearInterval(heroTimer)); c.addEventListener("mouseleave", heroRestart); } showFeaturedPage('f0', false); renderSuggestions(); setTimeout(renderSuggestions, 1500); setTimeout(renderSuggestions, 3500); });
+
+    /* FILTROS LATERALES - solo Componentes (Marca + Precio) */
+    let sideBrands=[], sideMin="", sideMax="";
+    const SIDE_BRANDS=["AMD","INTEL","NVIDIA","MSI","GIGABYTE","ASUS","CORSAIR","KINGSTON","WESTERN DIGITAL","SEAGATE","SAMSUNG","LOGITECH","REDRAGON","HP","EPSON","BROTHER","CANON","LENOVO","ADATA","CRUCIAL","EVGA","THERMALTAKE","COOLER MASTER","RAZER","HYPERX","GENIUS","TRUST","TP-LINK","DAHUA","HIKVISION"];
+    function sidePriceFor(p){ if(p.Precios && p.Precios.length) return Math.min(...p.Precios.map(x=>parsePrice(x.monto))); return parsePrice(p.Precio); }
+    function sideBrandFor(p){ const hay=(" "+(p.Producto||"")+" "+(p.Descripcion||"")).toUpperCase(); for(const b of SIDE_BRANDS){ if(hay.includes(b)) return b; } return "OTRAS MARCAS"; }
+    function toggleSideFilters(){ document.getElementById("catalog-layout").classList.toggle("side-open"); }
+    function clearSideFilters(){ sideBrands=[]; sideMin=""; sideMax=""; const m=document.getElementById("min-price"); if(m) m.value=""; const x=document.getElementById("max-price"); if(x) x.value=""; render(); }
+    function sideApplyPrice(){ sideMin=document.getElementById("min-price").value; sideMax=document.getElementById("max-price").value; render(); }
+    function renderSideFilters(){
+      const layout=document.getElementById("catalog-layout"); const aside=document.getElementById("side-filters"); const tog=document.getElementById("side-toggle");
+      if(!layout || !aside) return;
+      const pp=document.getElementById("product-page");
+      const productOpen = pp && pp.style.display!=="none" && pp.innerHTML.trim();
+      if(productOpen){ layout.classList.remove("show-side"); layout.style.display="none"; if(tog) tog.style.display="none"; return; }
+      layout.style.display="";
+      const show = filtro.sec==="Componentes";
+      layout.classList.toggle("show-side", show);
+      if(tog) tog.style.display = show ? "" : "none";
+      if(!show) return;
+      const base = items.filter(p => (p.Seccion||"").toLowerCase().includes("componentes"));
+      const brands={}; base.forEach(p=>{ const b=sideBrandFor(p); brands[b]=(brands[b]||0)+1; });
+      const esc=s=>String(s).replace(/"/g,"&quot;");
+      const brandHtml=Object.keys(brands).sort().map(b=>`<label class="side-check"><input type="checkbox" ${sideBrands.includes(b)?"checked":""} onchange="sideBrands=this.checked?[...sideBrands,'${esc(b)}']:sideBrands.filter(x=>x!=='${esc(b)}');render()"><span>${b}</span><small>${brands[b]}</small></label>`).join("");
+      aside.innerHTML=`<h3>🔎 Filtros</h3><div class="side-sub">Filtrá el catálogo de Componentes por marca y precio.</div>
+      <div class="side-group"><h4>Marca</h4>${brandHtml}</div>
+      <div class="side-group"><h4>Rango de precios</h4><div class="side-price"><input id="min-price" type="number" min="0" placeholder="Mínimo" value="${sideMin}"><span style="color:#e2e8f0;">—</span><input id="max-price" type="number" min="0" placeholder="Máximo" value="${sideMax}"></div><button class="side-apply" type="button" onclick="sideApplyPrice()">Aplicar precio</button><p style="font-size:.85rem;color:#e2e8f0;margin-top:.4rem;">Precio en pesos, según forma de pago más baja del producto.</p></div>
+      <button class="side-clear" type="button" onclick="clearSideFilters()">Limpiar filtros</button>`;
+    }
+    function render() {
+      try{ renderSideFilters(); }catch(e){}
+      const grid = document.getElementById("grid");
+      const q = document.getElementById("search").value.toLowerCase().trim();
+      grid.innerHTML = "";
+      let visibles = 0;
+
+      items.forEach((p, i) => {
+        const sec = (p.Seccion || "").toLowerCase();
+        const cat = (p.Categoria || "").toLowerCase();
+        const prod = (p.Producto || "").toLowerCase();
+        const desc = (p.Descripcion || "").toLowerCase();
+        const preciosTxt = (p.Precios || []).map(x => x.rotulo + " " + x.monto).join(" ");
+        const fullText = (sec + " " + cat + " " + prod + " " + desc + " " + preciosTxt + " " + (p.Sello || "") + " " + (p.SelloTipo || "") + (p.Oferta ? " oferta" : "")).toLowerCase();
+
+        const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+        if (filtro.sec !== "Todos" && !norm(p.Seccion || "").includes(norm(filtro.sec))) return;
+        // Coincidencia flexible: la Categoria de la planilla no siempre usa el mismo nombre que el menu
+        // (ej: "Memoria" vs "Memorias RAM", "SSD" vs "Almacenamiento"), por eso se busca tambien
+        // en el nombre y la descripcion del producto, sin acentos.
+        if (filtro.cat) {
+          const hay = norm((p.Categoria || "") + " " + (p.Producto || "") + " " + (p.Descripcion || ""));
+          const buscado = norm(filtro.cat);
+          const sinonimos = {
+            "procesadores": ["procesador", "micro ", "micro-", "ryzen", "intel", " cpu"],
+            "motherboards": ["mother", "placa madre", "motherboard"],
+            "memorias ram": ["memoria", " ram", "ddr"],
+            "almacenamiento": ["almacenamiento", "ssd", "hdd", "disco", "m.2", "nvme"],
+            "fuentes": ["fuente", " psu"],
+            "gabinetes": ["gabinete"],
+            "refrigeracion": ["refrigeracion", "cooler", "ventilador", "disipador", "liquida"],
+            "monitores": ["monitor"],
+            "teclados": ["teclado"],
+            "auriculares": ["auricular", "headset"],
+            "parlantes y audio": ["parlante", "audio", "altavoz"],
+            "redes y wi-fi": ["wifi", "wi-fi", "red", "router", "placa de red", "antena"],
+            "redes y cables": ["cable", "red"],
+            "cables": ["cable"],
+            "adaptadores": ["adaptador"],
+            "camaras y seguridad": ["camara", "seguridad", "cctv"],
+            "impresoras": ["impresora"],
+            "energia y ups": ["ups", "energia", "estabilizador"],
+            "proyectores": ["proyector"],
+            "tablets": ["tablet"],
+            "insumos": ["insumo", "tinta", "toner"]
+          };
+          const claves = [buscado].concat(sinonimos[buscado] || []);
+          if (!claves.some(k => k && hay.includes(k))) return;
+        }
+        if (filtro.kw && !fullText.includes(filtro.kw.toLowerCase())) return;
+        if (q && !fullText.includes(q)) return;
+        if (filtro.sec==="Componentes"){
+          if (sideBrands.length && !sideBrands.includes(sideBrandFor(p))) return;
+          const pr = sidePriceFor(p);
+          if (sideMin!=="" && pr < parseFloat(sideMin)) return;
+          if (sideMax!=="" && pr > parseFloat(sideMax)) return;
+        }
+
+        visibles++;
+        const ent = p.Entrega || "A pedido (3 a 5 días hábiles)";
+        const inm = ent.toLowerCase().includes("inmediata");
+        const precioNum = parsePrice(p.Precio);
+
+        const imgHtml = (p.Imagen && p.Imagen.startsWith("http"))
+          ? `<img src="${p.Imagen}" alt="${p.Producto}" onerror="this.outerHTML='<div class=\'card-icon\'>${getIcon(p.Categoria, p.Producto)}</div>'">`
+          : `<div class="card-icon">${getIcon(p.Categoria, p.Producto)}</div>`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        const opts = payOptions(p);
+        const mainOpt = opts[0] || { label: "Precio", total: precioNum };
+        const altOpts = opts.slice(1);
+        const altSummary = altOpts.length
+          ? altOpts.map(o => `${o.key === "debito" ? "Débito/QR" : o.key === "credito" ? "Crédito NX" : escHtml(o.label)}: <strong>${pesos(o.total)}</strong>`).join(" • ")
+          : "En crédito, las cuotas las elegís al pagar";
+        card.innerHTML = `
+          <div>
+            <div class="card-img" onclick="openDetail(${i})">${imgHtml}${p.Sello ? `<span class="sello-badge ${p.SelloTipo === "OFERTA" ? "sello-oferta" : p.SelloTipo === "ESTRENO" ? "sello-estreno" : p.SelloTipo === "PREVENTA" ? "sello-preventa" : ""}">${p.SelloTipo === "SELLO" ? p.Sello : p.SelloTipo}${p.SelloFecha ? `<small>${p.SelloFecha}</small>` : ""}</span>` : ""}</div>
+            <span class="cat-tag">${p.Seccion || ""} • ${p.Categoria || ""}</span>
+            <h3 onclick="openDetail(${i})">${p.Producto}</h3>
+            <p class="desc">${p.Descripcion || ""}</p>
+            <span class="badge ${inm ? "inmediata" : "pedido"}">⏱ ${ent}</span>${p.Oferta ? `<span class="badge inmediata" style="margin-left:0.4rem;">🔥 OFERTA</span>` : ""}
+          </div>
+          <div class="price-box">
+            ${(p.Precios && p.Precios.length) ? `
+              <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                ${p.Precios.map((pr, pi) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;"><span style="font-size:0.78rem;font-weight:800;color:${pr.rotulo.includes("PRIMARIA") ? "var(--cyan)" : "#fbbf24"};">${pr.rotulo}</span><span style="display:flex;align-items:center;gap:0.5rem;"><strong style="font-size:0.96rem;">${pesos(pr.monto)}</strong><button class="add-btn" style="padding:0.32rem 0.65rem;font-size:0.78rem;flex:none;" onclick="addVariant(${i}, ${pi})">+ Pedir</button></span></div>`).join("")}
+              </div>
+              <span class="cuota-mini">Entrega digital inmediata • Elegí versión</span>
+              <button class="detail-btn" style="width:100%;" onclick="openDetail(${i})">Ver ficha</button>
+            ` : `
+            <div class="card-price-main">
+              <span class="card-price-label">${escHtml(mainOpt.label)}</span>
+              <div class="price">${pesos(mainOpt.total)}</div>
+            </div>
+            <div class="card-price-alt">${altSummary}</div>
+            <div class="card-actions">
+              <button class="detail-btn" onclick="openDetail(${i})">Ver ficha</button>
+              <button class="add-btn" onclick="add(${i})">+ Pedir</button>
+            </div>`}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (visibles === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted);">No se encontraron productos en esta categoría o búsqueda. <br><br><button class="add-btn" style="max-width:220px;" onclick="applyFilter('Todos','','','Todos los productos')">Ver todo el catálogo</button></div>`;
+      }
+    }
+
+    let _prodIdx = -1, _prodVariant = 0, _prodPayKey = "transf", _prevDisplay = null;
+    function renderProductPage(toTop){
+      const _savedY = window.scrollY;
+      const idx = _prodIdx; const prod = items[idx]; if(!prod) return;
+      const wrap = document.getElementById("product-page"); if(!wrap) return;
+      const precioNum = parsePrice(prod.Precio);
+      const ent = prod.Entrega || "A pedido (3 a 5 días hábiles)";
+      const inm = ent.toLowerCase().includes("inmediata");
+      const esJuego = (prod.Seccion || "").toLowerCase() === "juegos";
+      const tieneVariantes = prod.Precios && prod.Precios.length > 1;
+      const sel = tieneVariantes ? prod.Precios[_prodVariant] : null;
+      const montoSel = sel ? sel.monto : precioNum;
+      const GENERICOS = ["juego digital 100% original", "juego digital", "100% original", "entrega inmediata", "garantia incluida", "garantia", "oferta"];
+      const partes = esJuego ? [] : (prod.Descripcion || "Consultar especificaciones técnicas por WhatsApp.").split(/\s*[•\/|]\s*/).filter(part => part.trim() && !GENERICOS.includes(part.trim().toLowerCase()));
+      if(!esJuego && !partes.length) partes.push(prod.Descripcion || "Consultar especificaciones técnicas por WhatsApp.");
+      const specsHtml = esJuego
+        ? ["Juego digital 100% original", "Garantía incluida"].map(x=>`<li>${x}</li>`).join("")
+        : partes.map(part=>{
+            if(part.includes(":")){ const kv=part.split(":"); return `<li><strong>${escHtml(kv[0].trim())}:</strong> ${escHtml(kv.slice(1).join(":").trim())}</li>`; }
+            return `<li>${escHtml(part.trim())}</li>`;
+          }).join("");
+      const img = (prod.Imagen && String(prod.Imagen).startsWith("http")) ? prod.Imagen : "";
+      const pays = tieneVariantes ? [{key:"transf", label:"Precio de la versión elegida", total:montoSel, note:""}] : payOptions(prod);
+      const payHtml = pays.map(o=>`<button type="button" class="pay-card${o.key===_prodPayKey || (tieneVariantes && o.key==="transf") ? " selected" : ""}" onclick="selectProductPay('${o.key}')"><span class="pay-name">${escHtml(o.label)}</span><span class="pay-price">${pesos(o.total)}</span><span class="pay-note">${escHtml(o.note||"")}</span><span class="pay-cta">${(o.key===_prodPayKey || (tieneVariantes && o.key==="transf")) ? "✓ Elegido" : "Elegir"}</span></button>`).join("");
+      const variantHtml = tieneVariantes ? `<h4 style="color:var(--cyan);font-size:0.85rem;text-transform:uppercase;margin:1rem 0 0.5rem;">🎮 Elegí tu versión</h4><div class="det-variant-wrap">${prod.Precios.map((pr,vi)=>{ const prt=String(pr.rotulo||"").split("•").map(s=>s.trim()); return `<button type="button" class="det-variant${vi===_prodVariant?" active":""}" onclick="selectProductVariant(${vi})"><b>${escHtml(prt[0]||pr.rotulo)}</b><span>${pesos(pr.monto)}</span><small>${escHtml(prt.slice(1).join(" • ") || ("Versión "+(vi+1)))}</small></button>`; }).join("")}</div>` : "";
+      wrap.innerHTML = `
+        <button type="button" class="prod-back" onclick="closeProductPage()">← Volver al catálogo</button>
+        <div class="prod-crumb"><span>${escHtml(prod.Seccion||"")}</span> / <span>${escHtml(prod.Categoria||"")}</span></div>
+        <section class="prod-page">
+          <div class="prod-photo">${img ? `<img src="${escHtml(img)}" alt="${escHtml(prod.Producto)}" onclick="openProductZoom('${escHtml(img)}')">` : `<div class="card-icon" style="font-size:4rem;">${getIcon(prod.Categoria||"", prod.Producto||"")}</div>`}${prod.Sello ? `<span class="sello-badge">${escHtml(prod.SelloTipo==="SELLO"?prod.Sello:prod.SelloTipo||"")}</span>` : ""}</div>
+          <div class="prod-info">
+            <span class="cat-tag">${escHtml(prod.Seccion||"")} • ${escHtml(prod.Categoria||"")}</span>
+            <h2>${escHtml(prod.Producto)}</h2>
+            <span class="badge ${inm?"inmediata":"pedido"}">⏱ ${escHtml(ent)}</span>
+            <h4 style="color:var(--cyan);font-size:0.85rem;text-transform:uppercase;margin-top:1rem;">⚙ Especificaciones y Detalles</h4>
+            <ul class="spec-list">${specsHtml}</ul>
+            ${variantHtml}
+            <h3 class="pay-title">💳 Precios según forma de pago</h3>
+            <div class="pay-grid">${payHtml}</div>
+            <p class="prod-note">En crédito, las cuotas las elegís al momento de procesar el pago.</p>
+            <div class="prod-actions">
+              <button class="featured-wsp" type="button" onclick="addProductFromPage()">+ Agregar a mi Pedido</button>
+              <button class="featured-catalog" type="button" onclick="orderProductFromPage()">💬 Pedir por WhatsApp</button>
+            </div>
+          </div>
+        </section>`;
+      wrap.style.display = "";
+      if(toTop) window.scrollTo({top:0, behavior:"instant"});
+      else window.scrollTo({top:_savedY, behavior:"instant"});
+    }
+    function openDetail(idx){
+      _prodIdx = idx; _prodVariant = 0; _prodPayKey = "transf";
+      const hero=document.querySelector(".hero"), ben=document.querySelector(".benefits");
+      _prevDisplay = {
+        hero: hero ? hero.style.display : "",
+        ben: ben ? ben.style.display : "",
+        feat: document.getElementById("featured-wrap").style.display,
+        sugg: document.getElementById("suggestions").style.display,
+        tool: document.getElementById("catalog-toolbar").style.display,
+        grid: document.getElementById("grid").style.display,
+        layout: document.getElementById("catalog-layout") ? document.getElementById("catalog-layout").style.display : "",
+        toggle: document.getElementById("side-toggle") ? document.getElementById("side-toggle").style.display : ""
+      };
+      if(hero) hero.style.display="none";
+      if(ben) ben.style.display="none";
+      document.getElementById("featured-wrap").style.display="none";
+      document.getElementById("suggestions").style.display="none";
+      document.getElementById("catalog-toolbar").style.display="none";
+      document.getElementById("grid").style.display="none";
+      if(document.getElementById("catalog-layout")) document.getElementById("catalog-layout").style.display="none";
+      if(document.getElementById("side-toggle")) document.getElementById("side-toggle").style.display="none";
+      const wf=document.getElementById("wsp-float"); if(wf) wf.classList.add("hidden-on-prod");
+      renderProductPage(true);
+    }
+    function selectProductVariant(vi){ _prodVariant = vi; renderProductPage(false); }
+    function selectProductPay(key){ _prodPayKey = key; renderProductPage(false); }
+    function closeProductPage(){
+      const wrap=document.getElementById("product-page"); if(wrap) wrap.style.display="none";
+      const wf=document.getElementById("wsp-float"); if(wf) wf.classList.remove("hidden-on-prod");
+      const hero=document.querySelector(".hero"), ben=document.querySelector(".benefits");
+      if(_prevDisplay){
+        if(hero) hero.style.display=_prevDisplay.hero;
+        if(ben) ben.style.display=_prevDisplay.ben;
+        document.getElementById("featured-wrap").style.display=_prevDisplay.feat;
+        document.getElementById("suggestions").style.display=_prevDisplay.sugg;
+        document.getElementById("catalog-toolbar").style.display=_prevDisplay.tool;
+        document.getElementById("grid").style.display=_prevDisplay.grid;
+        if(document.getElementById("catalog-layout")) document.getElementById("catalog-layout").style.display=_prevDisplay.layout || "";
+        if(document.getElementById("side-toggle")) document.getElementById("side-toggle").style.display=_prevDisplay.toggle || "";
+      } else {
+        if(hero) hero.style.display="";
+        if(ben) ben.style.display="";
+        document.getElementById("featured-wrap").style.display="";
+        document.getElementById("suggestions").style.display="";
+        document.getElementById("catalog-toolbar").style.display="";
+        document.getElementById("grid").style.display="";
+        if(document.getElementById("catalog-layout")) document.getElementById("catalog-layout").style.display="";
+        if(document.getElementById("side-toggle")) document.getElementById("side-toggle").style.display="";
+      }
+      _prevDisplay=null;
+    }
+    function openProductZoom(src){
+      const full=document.getElementById("zoom-full-img"); if(!full) return;
+      full.src=src; zoomFullReset();
+      document.getElementById("zoom-overlay").classList.add("open");
+    }
+    function addProductFromPage(){
+      const prod=items[_prodIdx]; if(!prod) return;
+      const tieneVariantes = prod.Precios && prod.Precios.length;
+      if(tieneVariantes) addVariant(_prodIdx, _prodVariant); else add(_prodIdx);
+      const sel=document.getElementById("pay-method"); if(sel) sel.value=_prodPayKey;
+      closeProductPage();
+      updateCart();
+      toggleCart();
+    }
+    function orderProductFromPage(){
+      const prod=items[_prodIdx]; if(!prod) return;
+      const tieneVariantes = prod.Precios && prod.Precios.length;
+      const sel = tieneVariantes ? prod.Precios[_prodVariant] : null;
+      const price = sel ? sel.monto : payPriceFor(prod, _prodPayKey);
+      const label = sel ? sel.rotulo : (payOptions(prod).find(o=>o.key===_prodPayKey)?.label || "Efectivo / Transferencia");
+      const msg="Hola Lomas Gamer! Quiero "+prod.Producto+(sel?" ("+sel.rotulo+")":"")+". Forma de pago: "+label+" - "+pesos(price)+". ¿Me confirmás stock?";
+      window.open("https://wa.me/5493813150538?text="+encodeURIComponent(msg),"_blank");
+    }
+
+
+    // ---- Zoom de imagen en pantalla completa ----
+    let fullZoom = 1, fullX = 0, fullY = 0;
+    function applyFullZoom() {
+      const img = document.getElementById("zoom-full-img");
+      if (!img) return;
+      img.style.transform = `translate(${fullX}px, ${fullY}px) scale(${fullZoom})`;
+      const lbl = document.getElementById("zoom-full-label");
+      if (lbl) lbl.innerText = Math.round(fullZoom * 100) + "%";
+    }
+    function zoomFullBy(d) { fullZoom = Math.min(5, Math.max(1, fullZoom + d)); if (fullZoom === 1) { fullX = 0; fullY = 0; } applyFullZoom(); }
+    function zoomFullReset() { fullZoom = 1; fullX = 0; fullY = 0; applyFullZoom(); }
+    function closeZoomOverlay() { document.getElementById("zoom-overlay").classList.remove("open"); }
+    function makeDraggable(imgId, getPos, setPos, applyFn) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      img.addEventListener("pointerdown", e => { const pp = getPos(); if (pp.z <= 1) return; dragging = true; sx = e.clientX; sy = e.clientY; ox = pp.x; oy = pp.y; img.classList.add("grabbing"); img.setPointerCapture(e.pointerId); });
+      img.addEventListener("pointermove", e => { if (!dragging) return; setPos(ox + (e.clientX - sx), oy + (e.clientY - sy)); applyFn(); });
+      const end = () => { dragging = false; img.classList.remove("grabbing"); };
+      img.addEventListener("pointerup", end); img.addEventListener("pointercancel", end);
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const fullImg = document.getElementById("zoom-full-img");
+      if (fullImg) {
+        fullImg.addEventListener("wheel", e => { e.preventDefault(); zoomFullBy(e.deltaY < 0 ? 0.25 : -0.25); }, { passive: false });
+        fullImg.addEventListener("dblclick", e => { e.preventDefault(); zoomFullReset(); });
+        makeDraggable("zoom-full-img", () => ({ x: fullX, y: fullY, z: fullZoom }), (x, y) => { fullX = x; fullY = y; }, applyFullZoom);
+      }
+      const zo = document.getElementById("zoom-overlay");
+      if (zo) zo.addEventListener("click", e => { if (e.target.id === "zoom-overlay") closeZoomOverlay(); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeZoomOverlay();
+          const cm = document.getElementById("cart-modal");
+          if (cm && cm.classList.contains("open")) cm.classList.remove("open");
+        }
+      });
+    });
+
+    function closeDetail() {
+      closeProductPage();
+    }
+
+    let _toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (t) {
+        t.innerText = msg;
+        t.classList.add("show");
+        clearTimeout(_toastTimer);
+        _toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+      const cb = document.getElementById("cart-btn");
+      if (cb) {
+        cb.classList.remove("bump");
+        void cb.offsetWidth;
+        cb.classList.add("bump");
+      }
+    }
+
+    function pushCartItem(entry) {
+      const existing = carrito.find(c => c.Producto === entry.Producto && parsePrice(c.Precio) === parsePrice(entry.Precio));
+      if (existing) existing.qty = (existing.qty || 1) + 1;
+      else carrito.push({ ...entry, qty: 1 });
+      updateCart();
+      showToast("✓ Agregado: " + entry.Producto);
+    }
+
+    function add(idx) {
+      if (!items[idx]) return;
+      pushCartItem(items[idx]);
+    }
+
+    // Agrega un juego con su variante exacta (consola + Primaria/Secundaria)
+    function addVariant(idx, pairIdx) {
+      const p = items[idx];
+      if (!p) return;
+      const pr = (p.Precios || [])[pairIdx];
+      if (!pr) return add(idx);
+      pushCartItem({ ...p, Producto: p.Producto + " (" + pr.rotulo + ")", Precio: pr.monto });
+    }
+
+    function changeQty(idx, delta) {
+      if (!carrito[idx]) return;
+      const next = (carrito[idx].qty || 1) + delta;
+      if (next <= 0) carrito.splice(idx, 1);
+      else carrito[idx].qty = next;
+      updateCart();
+    }
+
+    function del(idx) {
+      carrito.splice(idx, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const totalItems = carrito.reduce((sum, it) => sum + (it.qty || 1), 0);
+      document.getElementById("count").innerText = totalItems;
+      const cf = document.getElementById("count-float");
+      if (cf) cf.innerText = totalItems;
+      const list = document.getElementById("cart-list");
+      list.innerHTML = carrito.length ? "" : "<p style='color:var(--muted);padding:0.5rem 0;'>Todavía no agregaste productos a tu pedido.</p>";
+
+      let subtotal = 0;
+      const payKey = cartPayKey();
+      carrito.forEach((item, idx) => {
+        const qty = item.qty || 1;
+        const unit = payPriceFor(item, payKey);
+        const lineTotal = unit * qty;
+        subtotal += lineTotal;
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div class="cart-row-info">
+            <div style="font-weight:700;font-size:0.88rem;">${escHtml(item.Producto)}</div>
+            <div style="color:var(--cyan);font-size:0.82rem;">${pesos(lineTotal)}${qty > 1 ? ` <span style="color:var(--muted-dim);font-weight:500;">(${pesos(unit)} c/u)</span>` : ""}</div>
+          </div>
+          <div class="cart-qty">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)" aria-label="Quitar uno">−</button>
+            <span>${qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)" aria-label="Agregar uno">+</button>
+          </div>
+          <button class="del-btn" onclick="del(${idx})" aria-label="Eliminar producto">✕</button>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("total").innerText = pesos(subtotal);
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-modal").classList.toggle("open");
+      updateCart();
+    }
+
+    function sendWsp() {
+      if (!carrito.length) {
+        showToast("Agregá algún producto antes de enviar tu pedido");
+        return;
+      }
+      const payKey = cartPayKey();
+      const formaPago = cartPayLabel();
+      let txt = "Hola *Lomas Gamer*! Quiero consultar disponibilidad y encargar:\n\n";
+      let subtotal = 0;
+      carrito.forEach(item => {
+        const qty = item.qty || 1;
+        const unit = payPriceFor(item, payKey);
+        const lineTotal = unit * qty;
+        txt += `• ${qty > 1 ? qty + "x " : ""}${item.Producto} (${pesos(lineTotal)})\n`;
+        subtotal += lineTotal;
+      });
+      txt += `\n*Forma de pago:* ${formaPago}`;
+      txt += `\n*Total estimado:* ${pesos(subtotal)}\n¿Me confirmás stock y cómo seguimos con el encargo?`;
+      window.open(`https://wa.me/${WSP}?text=${encodeURIComponent(txt)}`, "_blank");
+    }
+
+    init();
+  </script>
+
+  <footer class="site-footer"><div class="footer-inner">
+    <div><h3>LOMAS <span style="color:var(--cyan)">GAMER</span></h3><p>Hardware, PC armadas y juegos digitales PS4 / PS5.<br>Tucumán, Argentina • Atención personalizada por WhatsApp.</p></div>
+    <div><h3>Contacto</h3><p>📱 WhatsApp: <a href="https://wa.me/5493813150538" target="_blank" rel="noopener">381 315-0538</a><br>📸 Instagram: <a href="https://instagram.com/lomasgamer1" target="_blank" rel="noopener">@lomasgamer1</a><br>💳 Efectivo • Transferencia • Naranja X (Débito / QR / Crédito)</p></div>
+    <div><h3>Comprá rápido</h3><p><a href="#" onclick="applyFilter('Juegos','PS5','','Juegos Digitales PS5');return false;">Juegos PS5</a><br><a href="#" onclick="applyFilter('Juegos','PS4','','Juegos Digitales PS4');return false;">Juegos PS4</a><br><a href="#" onclick="applyFilter('Juegos','','Oferta','Juegos en Oferta');return false;">🔥 Juegos en Oferta</a><br><a href="#" onclick="applyFilter('Juegos','','Estreno','Juegos Estreno');return false;">✨ Juegos Estreno</a><br><a href="#" onclick="applyFilter('Juegos','','Preventa','Juegos en Preventa');return false;">⏳ Juegos en Preventa</a></p></div>
+  </div><div class="footer-bottom">© 2026 Lomas Gamer • Todos los derechos reservados</div></footer>
+  <button class="wsp-float" id="wsp-float" onclick="window.open('https://wa.me/5493813150538?text='+encodeURIComponent('Hola Lomas Gamer! Quiero consultar por un producto.'),'_blank')" aria-label="Consultar por WhatsApp">💬</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- VISOR DE IMAGEN PANTALLA COMPLETA -->
+    <div class="zoom-overlay" id="zoom-overlay">
+      <button class="zoom-close" onclick="closeZoomOverlay()">&times;</button>
+      <img id="zoom-full-img" alt="" draggable="false">
+      <div class="det-zoom-bar">
+        <button type="button" onclick="zoomFullBy(-0.5)" aria-label="Alejar">−</button>
+        <span class="det-zoom-label" id="zoom-full-label">100%</span>
+        <button type="button" onclick="zoomFullBy(0.5)" aria-label="Acercar">+</button>
+        <button type="button" onclick="zoomFullReset()" aria-label="Restablecer zoom">↺</button>
+      </div>
+    </div>
+
+  </body>
+</html>
